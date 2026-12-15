@@ -1026,10 +1026,67 @@
     .kiss.show { animation-duration: .01s !important; }
     .from.show span { animation-duration: .01s !important; animation-delay: 0s !important; }
   }
+
+  /* ---------- night: the same scene under a night sky ---------- */
+  html.night body { background: #171a2e; }
+  .stars {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.4s ease;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff, rgba(255,255,255,0)),
+      radial-gradient(1.2px 1.2px at 62% 8%, #fff, rgba(255,255,255,0)),
+      radial-gradient(1.8px 1.8px at 84% 42%, #ffe9f2, rgba(255,255,255,0)),
+      radial-gradient(1.1px 1.1px at 34% 56%, #fff, rgba(255,255,255,0)),
+      radial-gradient(1.4px 1.4px at 72% 74%, #fff, rgba(255,255,255,0)),
+      radial-gradient(1.2px 1.2px at 20% 88%, #ffe4ee, rgba(255,255,255,0)),
+      radial-gradient(1.6px 1.6px at 48% 32%, #fff, rgba(255,255,255,0)),
+      radial-gradient(1px 1px at 90% 66%, #fff, rgba(255,255,255,0));
+    background-size: 260px 260px, 200px 200px, 320px 320px, 180px 180px, 280px 280px, 240px 240px, 300px 300px, 220px 220px;
+    background-repeat: repeat;
+  }
+  html.night .stars { opacity: .8; animation: twinkle 7.5s ease-in-out infinite alternate; }
+  @keyframes twinkle {
+    from { opacity: .5; }
+    to   { opacity: .95; }
+  }
+  html.night .stage {
+    background:
+      radial-gradient(120% 80% at 50% -10%, #2b3160 0%, rgba(43,49,96,0) 62%),
+      linear-gradient(168deg, #191c33 0%, #221d3d 46%, #2a2148 100%);
+  }
+  html.night .blob { opacity: .28; }
+  html.night .message { color: #ffd7e5; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  html.night .message .mline-2 { color: #ffc2d7; }
+  html.night .tg-word { color: #e6c2d6; }
+  html.night .tg-num { color: #ffd2e2; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  html.night .tg-date { color: #d3b3ca; }
+  html.night .from { color: #ffd2e2; }
+  html.night .hint span { color: #f2cfdd; }
+  html.night .hint .arrow { color: #e6a8c2; }
+  html.night .again, html.night .keep {
+    color: #ffe4ee;
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,222,236,.38);
+  }
+  html.night .song-cap { color: #e9bccd; }
+  html.night .matcha-text { color: #cfe3ae; }
+  html.night .matcha-arrow { color: #b7d296; }
+  html.night .cats svg { filter: drop-shadow(0 0 7px rgba(255,240,248,.22)) drop-shadow(0 5px 10px rgba(0,0,0,.35)); }
+  html.night #bearRoses svg, html.night #bearIdle svg { filter: drop-shadow(0 12px 22px rgba(0,0,0,.4)); }
+  html.night .kiss svg { filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
+  @media (prefers-reduced-motion: reduce) {
+    html.night .stars { animation: none !important; opacity: .75; }
+  }
 </style>
 </head>
 <body>
+<script>try { var h = new Date().getHours(); if (h >= 18 || h < 6) document.documentElement.className += ' night'; } catch (e) {}</script>
 <div class="stage">
+  <div class="stars" id="stars" aria-hidden="true"></div>
   <div class="blob blob-1" aria-hidden="true"></div>
   <div class="blob blob-2" aria-hidden="true"></div>
   <div class="blob blob-3" aria-hidden="true"></div>
