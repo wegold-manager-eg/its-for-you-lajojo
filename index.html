@@ -2047,8 +2047,8 @@
     var baseLeft = window.innerWidth - (parseFloat(cs.right) || 0) - w;
     var baseTop = window.innerHeight - (parseFloat(cs.bottom) || 0) - h;
     // on his left shoulder, so the bubbles above his head and the paw stay clear
-    var tx = box.left + box.width * 0.02 - w * 0.46;
-    var ty = box.top + box.height * 0.30 - h * 0.55;
+    var tx = box.left + box.width * 0.10 - w * 0.40;
+    var ty = box.top + box.height * 0.26 - h * 0.55;
     tx = Math.max(4, Math.min(window.innerWidth - w - 4, tx));
     ty = Math.max(4, ty);
     cats.style.setProperty('--dx', Math.round(tx - baseLeft) + 'px');
