@@ -431,6 +431,10 @@
     touch-action: none;
   }
   .matcha.in { transform: translate(0, -50%); opacity: 1; }
+  /* on short screens the hint has to clear the song caption underneath it */
+  @media (max-height: 720px) {
+    .matcha { top: 63%; }
+  }
   .matcha.held { cursor: grabbing; transition: none; }
   .matcha.gone { opacity: 0; pointer-events: none; }
   .matcha svg { width: 62px; height: 76px; display: block; filter: drop-shadow(0 8px 14px rgba(120,140,90,.28)); }
