@@ -228,31 +228,102 @@
     50%      { transform: translateY(-5px); opacity: 1; }
   }
 
-  /* replay */
-  .again {
+  /* replay + the card to keep */
+  .endrow {
     position: absolute;
     left: 50%;
     top: 6px;
     transform: translate(-50%, 8px);
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .endrow.show { opacity: .95; transform: translate(-50%, 0); pointer-events: auto; }
+  .again, .keep {
     font-family: inherit;
-    font-size: clamp(1.05rem, 4.6vw, 1.25rem);
+    font-size: clamp(1.02rem, 4.5vw, 1.22rem);
     font-weight: 600;
     color: #b57d7f;
     background: rgba(255,255,255,.55);
     border: 1.5px solid rgba(197,140,142,.35);
     border-radius: 999px;
-    padding: .28em .95em .34em;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .5s ease, transform .5s ease;
+    padding: .28em .9em .34em;
     cursor: pointer;
     -webkit-appearance: none;
     display: flex;
     align-items: center;
     gap: .4em;
+    white-space: nowrap;
   }
-  .again.show { opacity: .95; transform: translate(-50%, 0); pointer-events: auto; }
-  .again:active { transform: translate(-50%, 1px) scale(.97); }
+  .again:active, .keep:active { transform: scale(.97); }
+
+  /* a kiss wherever he taps */
+  .tapkiss {
+    position: fixed;
+    width: 46px;
+    height: 38px;
+    margin: -19px 0 0 -23px;
+    pointer-events: none;
+    z-index: 30;
+    animation: tapKiss .95s cubic-bezier(.2,.8,.3,1) forwards;
+  }
+  .tapkiss svg { width: 100%; height: 100%; display: block; }
+  @keyframes tapKiss {
+    0%   { opacity: 0; transform: scale(.35) rotate(-16deg); }
+    22%  { opacity: 1; transform: scale(1.08) rotate(-8deg); }
+    62%  { opacity: .95; transform: scale(1) rotate(-8deg); }
+    100% { opacity: 0; transform: scale(.92) rotate(-8deg) translateY(6px); }
+  }
+  @keyframes tapKissFade { 0% { opacity: 0 } 30% { opacity: .95 } 100% { opacity: 0 } }
+
+  /* the card she can keep */
+  .card {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(72,38,50,.42);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  .card.open { display: flex; }
+  .card-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .card-inner img {
+    max-width: min(88vw, 420px);
+    max-height: 72vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 44px rgba(90,40,55,.38);
+    background: #fdeef1;
+  }
+  .card-hint {
+    margin: 0;
+    font-size: clamp(1rem, 4.3vw, 1.18rem);
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(70,30,45,.45);
+  }
+  .card-x {
+    position: absolute;
+    top: -16px;
+    right: -6px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255,255,255,.9);
+    color: #b56f7a;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
 
   /* roses falling across the whole screen, behind the bear and the words */
   .rosefall { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
@@ -310,6 +381,7 @@
     text-shadow: 0 2px 0 rgba(255,255,255,.6);
   }
   .from.show { display: flex; opacity: 1; }
+  .stage.revealed .from { display: flex; }
   .from span { display: inline-block; white-space: pre; opacity: 0; transform: translateY(10px) rotate(-3deg); }
   .from.show span {
     animation: letterIn .55s cubic-bezier(.22,1.2,.4,1) forwards;
@@ -818,6 +890,10 @@
     </div>
 
     <div class="footer">
+    <div class="endrow" id="endrow">
+      <button class="again" id="again" type="button"><span>again</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 12a8.2 8.2 0 1 1-2.5-5.9M20.5 3.6v5.2h-5.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="keep" id="keep" type="button">keep it</button>
+    </div>
     <div class="hint" id="hint">
       <span>tap me</span>
       <svg class="arrow" width="26" height="22" viewBox="0 0 26 22" fill="none" aria-hidden="true">
@@ -825,7 +901,6 @@
       </svg>
     </div>
 
-    <button class="again" id="again" type="button"><span>again</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 12a8.2 8.2 0 1 1-2.5-5.9M20.5 3.6v5.2h-5.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </div>
@@ -835,6 +910,14 @@
   <span class="note-seal" aria-hidden="true">&#10086;</span>
 </button>
 
+
+<div class="card" id="card" aria-hidden="true">
+  <div class="card-inner" role="dialog" aria-modal="true" aria-label="the card">
+    <button class="card-x" id="cardX" type="button" aria-label="close">&times;</button>
+    <img id="cardImg" alt="its for you lajojo, 4:44 i love you forever, from laroro">
+    <p class="card-hint">press and hold the picture to save it</p>
+  </div>
+</div>
 
 <div class="song-frame" id="songFrame" aria-hidden="true"></div>
 <div class="rosefall" id="rosefall" aria-hidden="true"></div>
@@ -873,6 +956,11 @@
   var song = document.getElementById('song');
   var songFrame = document.getElementById('songFrame');
   var songStop = document.getElementById('songStop');
+  var endrow = document.getElementById('endrow');
+  var keep = document.getElementById('keep');
+  var card = document.getElementById('card');
+  var cardImg = document.getElementById('cardImg');
+  var cardX = document.getElementById('cardX');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var timers = [];
@@ -1175,21 +1263,28 @@
       fromDone = true;
       kiss.classList.add('show');
       kiss.setAttribute('aria-hidden', 'false');
-      again.classList.add('show');
+      endrow.classList.add('show');
       return;
     }
 
     mountSong();
     later(function () {
       if (stage.classList.contains('revealed')) showSong();
-    }, 3900);
-    showKiss(3250);
+    }, 4300);
+    later(function () {
+      if (stage.classList.contains('revealed')) {
+        fromDone = true;
+        from.classList.add('show');
+        from.setAttribute('aria-hidden', 'false');
+      }
+    }, 2900);
+    showKiss(3750);
     later(function () {
       if (stage.classList.contains('revealed')) note.classList.add('show');
-    }, 4650);
+    }, 5150);
     later(function () {
-      if (stage.classList.contains('revealed')) again.classList.add('show');
-    }, 3400);
+      if (stage.classList.contains('revealed')) endrow.classList.add('show');
+    }, 3600);
   }
 
   // ---- second moment: tap the roses ----
@@ -1237,8 +1332,9 @@
     fromDone = false;
     kiss.classList.remove('show');
     kiss.setAttribute('aria-hidden', 'true');
-    again.classList.remove('show');
+    endrow.classList.remove('show');
     note.classList.remove('show');
+    closeCard();
     closeParchment();
     petals.textContent = '';
     rosefall.textContent = '';
@@ -1250,6 +1346,156 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(false); }
   });
   again.addEventListener('click', reset);
+
+  // ---- a kiss wherever he taps ----
+  var kissMarkup = kiss.innerHTML;
+
+  function dropKiss(x, y) {
+    var el = document.createElement('span');
+    el.className = 'tapkiss';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    if (reduced) el.style.animation = 'tapKissFade .8s ease forwards';
+    el.innerHTML = kissMarkup;
+    document.body.appendChild(el);
+    var kill = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+    el.addEventListener('animationend', kill);
+    window.setTimeout(kill, 1400);
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    if (card.classList.contains('open')) return;
+    if (typeof e.clientX !== 'number' || (!e.clientX && !e.clientY)) return;
+    dropKiss(e.clientX, e.clientY);
+  }, { passive: true });
+
+  // ---- the card she can keep ----
+  var CARD_W = 1080, CARD_H = 1350;
+  var roseImgs = [], kissImg = null;
+
+  function svgImage(markup) {
+    var im = new Image();
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+    return im;
+  }
+
+  function prepCardArt() {
+    var pal = [
+      ['#f9bccb', '#f1a0b4', '#c95977'],
+      ['#fdd3d6', '#f6b3bd', '#d4738c'],
+      ['#f6a3b6', '#e7859d', '#b2455f'],
+      ['#fbc7cd', '#f2a3b0', '#cd6680']
+    ];
+    for (var i = 0; i < pal.length; i++) roseImgs.push(svgImage(roseMarkup(pal[i][0], pal[i][1], pal[i][2])));
+    kissImg = svgImage(kiss.innerHTML);
+    if (document.fonts && document.fonts.load) {
+      try {
+        document.fonts.load('700 120px Caveat');
+        document.fonts.load('600 80px Caveat');
+      } catch (e) {}
+    }
+  }
+
+  function fitLine(g, text, weight, size, maxW, color, y) {
+    var fs = size;
+    g.font = weight + ' ' + fs + 'px Caveat, "Segoe Script", cursive';
+    while (g.measureText(text).width > maxW && fs > 24) {
+      fs -= 3;
+      g.font = weight + ' ' + fs + 'px Caveat, "Segoe Script", cursive';
+    }
+    g.fillStyle = color;
+    g.fillText(text, CARD_W / 2, y);
+  }
+
+  function makeCard() {
+    var c = document.createElement('canvas');
+    c.width = CARD_W;
+    c.height = CARD_H;
+    var g = c.getContext('2d');
+    var bg = g.createLinearGradient(0, 0, CARD_W * .55, CARD_H);
+    bg.addColorStop(0, '#fff0f4');
+    bg.addColorStop(.48, '#fdeee7');
+    bg.addColorStop(1, '#f6ecf8');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, CARD_W, CARD_H);
+    var glow = g.createRadialGradient(CARD_W / 2, -120, 80, CARD_W / 2, -120, 980);
+    glow.addColorStop(0, 'rgba(255,255,255,.9)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = glow;
+    g.fillRect(0, 0, CARD_W, CARD_H);
+
+    var spots = [
+      [70, 120, 128, -18], [960, 110, 108, 15], [1030, 470, 88, 26], [48, 505, 100, -24],
+      [150, 1150, 116, 12], [905, 1175, 128, -14], [520, 78, 78, 6], [548, 1288, 88, -8],
+      [1000, 850, 74, 20], [78, 855, 76, -12], [300, 1230, 62, 18], [790, 1300, 66, -20],
+      [352, 1010, 70, -14], [676, 1092, 88, 11]
+    ];
+    for (var i = 0; i < spots.length && roseImgs.length; i++) {
+      var im = roseImgs[i % roseImgs.length];
+      if (!im.complete || !im.naturalWidth) continue;
+      var sp = spots[i], w = sp[2];
+      g.save();
+      g.globalAlpha = .95;
+      g.translate(sp[0], sp[1]);
+      g.rotate(sp[3] * Math.PI / 180);
+      g.drawImage(im, -w / 2, -w * .58, w, w * 1.25);
+      g.restore();
+    }
+
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    fitLine(g, 'its for you lajojo', '700', 150, 860, '#c25670', 560);
+    fitLine(g, '4:44 i love you forever', '600', 84, 760, '#b3688a', 686);
+    fitLine(g, 'from laroro', '600', 74, 600, '#b57d7f', 790);
+
+    if (kissImg && kissImg.complete && kissImg.naturalWidth) {
+      g.save();
+      g.globalAlpha = .96;
+      g.drawImage(kissImg, CARD_W / 2 - 95, 872, 190, 158);
+      g.restore();
+    }
+    return c.toDataURL('image/png');
+  }
+
+  function openCard(url) {
+    cardImg.src = url;
+    card.classList.add('open');
+    card.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeCard() {
+    card.classList.remove('open');
+    card.setAttribute('aria-hidden', 'true');
+  }
+
+  function saveCard() {
+    var url;
+    try { url = makeCard(); } catch (e) { return; }
+    var file = null;
+    try {
+      var bin = atob(url.split(',')[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      file = new File([arr], 'for-lajojo.png', { type: 'image/png' });
+    } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        var p = navigator.share({ files: [file], title: 'for lajojo' });
+        if (p && p['catch']) p['catch'](function (err) {
+          if (err && err.name === 'AbortError') return;
+          openCard(url);
+        });
+        return;
+      } catch (e) {}
+    }
+    openCard(url);
+  }
+
+  keep.addEventListener('click', saveCard);
+  cardX.addEventListener('click', closeCard);
+  card.addEventListener('click', function (e) { if (e.target === card) closeCard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); });
+  prepCardArt();
 
   window.setTimeout(function () {
     if (!stage.classList.contains('revealed')) hint.classList.add('show');
