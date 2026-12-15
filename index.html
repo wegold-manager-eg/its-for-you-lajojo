@@ -1338,11 +1338,14 @@
     matcha.style.transition = 'transform .8s cubic-bezier(.2,.9,.3,1), opacity .5s ease .9s';
     matcha.style.transform = '';
     var m = matcha.getBoundingClientRect();
+    var cup = matcha.querySelector('svg').getBoundingClientRect();
     var b = bearRoses.getBoundingClientRect();
-    if (b.width && m.width) {
-      var dx = (b.left + b.width * 0.5) - (m.left + m.width * 0.42);
-      var dy = (b.top + b.height * 0.44) - (m.top + m.height * 0.5);
-      matcha.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px) rotate(-32deg) scale(.66)';
+    if (b.width && cup.width) {
+      var cx = cup.left + cup.width / 2, cy = cup.top + cup.height / 2;
+      matcha.style.transformOrigin = Math.round(cx - m.left) + 'px ' + Math.round(cy - m.top) + 'px';
+      var dx = (b.left + b.width * 0.5) - cx;
+      var dy = (b.top + b.height * 0.445) - cy;
+      matcha.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px) rotate(-32deg) scale(.7)';
     }
     bearRoses.classList.add('tossed');
     window.setTimeout(function () { bearRoses.classList.add('sip'); }, 700);
