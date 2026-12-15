@@ -852,12 +852,19 @@
         w.bind(SC.Widget.Events.PLAY, function () {
           scPlaying = true;
           song.classList.remove('need-tap');
+          if (scTimer) { window.clearTimeout(scTimer); scTimer = null; }
+        });
+        w.bind(SC.Widget.Events.READY, function () {
+          if (scTimer) window.clearTimeout(scTimer);
+          scTimer = window.setTimeout(function () {
+            if (!scPlaying && iframe) song.classList.add('need-tap');
+          }, 2500);
         });
       } catch (e) {}
       if (scTimer) window.clearTimeout(scTimer);
       scTimer = window.setTimeout(function () {
         if (!scPlaying && iframe) song.classList.add('need-tap');
-      }, 3200);
+      }, 14000);
     }
     if (window.SC && window.SC.Widget) { attach(); return; }
     var tag = document.createElement('script');
