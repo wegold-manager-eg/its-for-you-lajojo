@@ -258,12 +258,163 @@
   }
 
   .no-anim .bear, .no-anim .message, .no-anim .again, .no-anim .hint { transition: none !important; }
+  /* ---------- 4:44 line ---------- */
+  .forever {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 1.7rem;
+    margin: 2px 0 clamp(2px, .8vh, 8px);
+    font-weight: 600;
+    font-size: clamp(1.22rem, 5.5vw, 1.72rem);
+    line-height: 1.2;
+    letter-spacing: .015em;
+    color: #b3688a;
+    text-align: center;
+    opacity: 0;
+    transition: opacity .3s ease;
+    text-shadow: 0 1px 0 rgba(255,255,255,.7);
+  }
+  .forever.show { opacity: 1; }
+  .forever span { display: inline-block; white-space: pre; opacity: 0; transform: translateY(10px) rotate(-3deg); }
+  .forever.show span {
+    animation: letterIn .55s cubic-bezier(.22,1.2,.4,1) forwards;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  .forever.instant span { opacity: 1; transform: none; animation: none; }
+
+  /* ---------- from laroro ---------- */
+  .from {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 1.8rem;
+    margin: clamp(2px, .8vh, 8px) 0 0;
+    font-weight: 600;
+    font-size: clamp(1.24rem, 5.6vw, 1.78rem);
+    line-height: 1.2;
+    color: #c25670;
+    text-align: center;
+    opacity: 0;
+    transition: opacity .3s ease;
+    text-shadow: 0 2px 0 rgba(255,255,255,.6);
+  }
+  .from.show { opacity: 1; }
+  .from span { display: inline-block; white-space: pre; opacity: 0; transform: translateY(10px) rotate(-3deg); }
+  .from.show span {
+    animation: letterIn .55s cubic-bezier(.22,1.2,.4,1) forwards;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  .from.instant span { opacity: 1; transform: none; animation: none; }
+
+  /* ---------- the kiss ---------- */
+  .kiss {
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: clamp(2px, .8vh, 8px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .kiss svg { width: clamp(52px, 15vw, 64px); height: auto; display: block; }
+  .kiss.show { animation: kissIn 1.1s cubic-bezier(.2,1.15,.35,1) forwards; }
+  @keyframes kissIn {
+    0%   { opacity: 0; transform: scale(1.45) rotate(-16deg); }
+    55%  { opacity: .95; transform: scale(.94) rotate(-6deg); }
+    75%  { transform: scale(1.03) rotate(-8.5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+  }
+
+  /* ---------- the song ---------- */
+  .song {
+    width: min(70vw, 262px);
+    margin-top: clamp(4px, 1.2vh, 14px);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .7s ease .1s, transform .7s ease .1s;
+    pointer-events: none;
+  }
+  .song.show { opacity: 1; transform: none; pointer-events: auto; }
+  .song-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6em;
+    margin: 0 5px 5px;
+    font-weight: 600;
+    font-size: clamp(.95rem, 4.1vw, 1.12rem);
+    color: #b57d7f;
+  }
+  .song-top .note { display: inline-flex; align-items: center; gap: .3em; }
+  .song-stop {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    color: #b57d7f;
+    background: rgba(255,255,255,.6);
+    border: 1.4px solid rgba(197,140,142,.32);
+    border-radius: 999px;
+    padding: .08em .62em .16em;
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
+  .song-stop:active { transform: scale(.96); }
+  .song-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #f7e6ea;
+    box-shadow: 0 12px 26px rgba(190,126,110,.18), 0 0 0 1.5px rgba(197,140,142,.22) inset;
+  }
+  .song-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* bouquet invites a tap once it is on screen */
+  #bearRoses.in { pointer-events: auto; cursor: pointer; }
+  #bearRoses.in .roses {
+    animation: bouquetGrow .9s cubic-bezier(.2,1.2,.4,1) .18s backwards,
+               roseGlow 3.2s ease-in-out 2.6s infinite;
+  }
+  @keyframes roseGlow {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(240,150,175,0)); }
+    50%      { filter: drop-shadow(0 0 9px rgba(240,150,175,.75)); }
+  }
+
+  /* ---------- short screens ---------- */
+  @media (max-height: 800px) {
+    .bears { width: min(62vw, 262px); }
+    .message { font-size: clamp(1.78rem, 9vw, 2.7rem); min-height: 1.25em; }
+    .forever { font-size: clamp(1.06rem, 4.9vw, 1.5rem); min-height: 1.5rem; }
+    .from { font-size: clamp(1.08rem, 5vw, 1.55rem); min-height: 1.55rem; }
+    .kiss { height: 2.9rem; }
+    .song { width: min(52vw, 190px); }
+    .footer { min-height: 3.7rem; }
+  }
+  @media (max-height: 640px) {
+    .bears { width: min(46vw, 176px); }
+    .message { font-size: clamp(1.5rem, 8vw, 2rem); min-height: 1.2em; }
+    .forever, .from { font-size: clamp(.98rem, 4.4vw, 1.2rem); min-height: 1.3rem; }
+    .kiss { height: 2.3rem; }
+    .kiss svg { width: 42px; }
+    .song { width: min(40vw, 140px); margin-top: 4px; }
+    .song-top { font-size: .95rem; }
+    .footer { min-height: 3rem; }
+    .stage { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  }
+
 
   @media (prefers-reduced-motion: reduce) {
     #bearIdle, .blob, .hearts i, .hint .arrow, .ear-twitch { animation: none !important; }
     .message span { animation-duration: .01s !important; animation-delay: 0s !important; }
     .petal { display: none; }
     #bearRoses.in { animation-duration: .01s; }
+    #bearRoses.in .roses { animation: none !important; }
+    .kiss.show { animation-duration: .01s !important; }
+    .forever.show span, .from.show span { animation-duration: .01s !important; animation-delay: 0s !important; }
   }
 </style>
 </head>
@@ -276,6 +427,7 @@
 
   <div class="scene">
     <div class="message" id="message" aria-hidden="true"></div>
+    <div class="forever" id="forever" aria-hidden="true"></div>
 
     <div class="bears">
       <!-- the bear you tap -->
@@ -467,6 +619,44 @@
       </div>
     </div>
 
+    <div class="from" id="from" aria-hidden="true"></div>
+
+    <div class="kiss" id="kiss" aria-hidden="true">
+      <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lipG" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#e07a90"/>
+            <stop offset="55%" stop-color="#d15878"/>
+            <stop offset="100%" stop-color="#b93f5f"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#lipG)">
+          <path d="M14 46 C14 33 27 22 41 25 C51 27 56 33 60 39 C64 33 69 27 79 25 C93 22 106 33 106 46 C88 52 72 55 60 55 C48 55 32 52 14 46 Z"/>
+          <path d="M18 50 C22 75 38 89 60 89 C82 89 98 75 102 50 C90 57 74 61 60 61 C46 61 30 57 18 50 Z"/>
+        </g>
+        <g fill="#fff" opacity=".22">
+          <circle cx="43" cy="40" r="2.1"/>
+          <circle cx="57" cy="34" r="1.6"/>
+          <circle cx="72" cy="41" r="1.9"/>
+          <circle cx="60" cy="70" r="2.4"/>
+          <circle cx="46" cy="74" r="1.7"/>
+          <circle cx="76" cy="73" r="1.6"/>
+        </g>
+        <g fill="url(#lipG)" opacity=".55">
+          <circle cx="30" cy="93" r="1.6"/>
+          <circle cx="36" cy="97" r="1.1"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="song" id="song">
+      <div class="song-top">
+        <span class="note"><span aria-hidden="true">&#9834;</span><span>حبيتك</span></span>
+        <button class="song-stop" id="songStop" type="button">stop</button>
+      </div>
+      <div class="song-frame" id="songFrame"></div>
+    </div>
+
     <div class="footer">
     <div class="hint" id="hint">
       <span>tap me</span>
@@ -485,24 +675,51 @@
 <script>
 (function () {
   var TEXT = 'its for you lajojo';
+  var LINE = '4:44 i love you forever';
+  var FROM = 'from laroro';
+  var VIDEO = 'Ybx7w_nSgv4';
+
   var stage = document.querySelector('.stage');
   var idle = document.getElementById('bearIdle');
   var roses = document.getElementById('bearRoses');
   var message = document.getElementById('message');
+  var forever = document.getElementById('forever');
+  var from = document.getElementById('from');
+  var kiss = document.getElementById('kiss');
   var hint = document.getElementById('hint');
   var again = document.getElementById('again');
   var petals = document.getElementById('petals');
   var hearts = document.getElementById('hearts');
+  var song = document.getElementById('song');
+  var songFrame = document.getElementById('songFrame');
+  var songStop = document.getElementById('songStop');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // message, letter by letter
-  message.textContent = '';
-  for (var i = 0; i < TEXT.length; i++) {
-    var s = document.createElement('span');
-    s.textContent = TEXT[i] === ' ' ? '\u00A0' : TEXT[i];
-    s.style.setProperty('--i', i);
-    message.appendChild(s);
+  var timers = [];
+  var kissTimer = null;
+  var iframe = null;
+  var fromDone = false;
+
+  function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) window.clearTimeout(timers[i]);
+    timers = [];
+    if (kissTimer) { window.clearTimeout(kissTimer); kissTimer = null; }
   }
+
+  // write text letter by letter
+  function build(el, text) {
+    el.textContent = '';
+    for (var i = 0; i < text.length; i++) {
+      var s = document.createElement('span');
+      s.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+      s.style.setProperty('--i', i);
+      el.appendChild(s);
+    }
+  }
+  build(message, TEXT);
+  build(forever, LINE);
+  build(from, FROM);
 
   // background hearts
   var heartPath = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.4-9.2C1.1 8 3.2 4.6 6.7 4.6c2 0 3.6 1.1 4.4 2.6.8-1.5 2.4-2.6 4.4-2.6 3.5 0 5.6 3.4 4.1 7.2C17.7 16.3 12 21 12 21z" fill="COLOR"/></svg>';
@@ -520,10 +737,10 @@
     hearts.appendChild(el);
   }
 
-  function spawnPetals() {
+  function spawnPetals(count) {
     if (reduced) return;
     var palette = ['#f4a9b8', '#f7c2c9', '#e98ea5', '#fbd2d8', '#e7b6cd'];
-    for (var p = 0; p < 24; p++) {
+    for (var p = 0; p < count; p++) {
       var petal = document.createElement('div');
       petal.className = 'petal';
       var w = 6.5 + Math.random() * 6.5;
@@ -540,6 +757,59 @@
     }
   }
 
+  // ---- the song: a small YouTube player, mounted on the tap ----
+  function mountSong() {
+    if (iframe) return;
+    try {
+      iframe = document.createElement('iframe');
+      iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('title', '\u062d\u0628\u064a\u062a\u0643 \u2014 Fadel Chaker');
+      iframe.src = 'https://www.youtube.com/embed/' + VIDEO +
+        '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
+        (location.origin ? '&origin=' + encodeURIComponent(location.origin) : '');
+      iframe.addEventListener('error', function () { hideSong(); });
+      songFrame.appendChild(iframe);
+      song.classList.add('show');
+    } catch (e) {
+      hideSong();
+    }
+  }
+
+  function hideSong() {
+    song.classList.remove('show');
+    song.style.display = 'none';
+    if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
+    iframe = null;
+  }
+
+  function stopSong() {
+    if (iframe && iframe.contentWindow) {
+      try {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        iframe.contentWindow.postMessage('{"event":"command","func":"stopVideo","args":""}', '*');
+      } catch (e) {}
+    }
+    song.classList.remove('show');
+    window.setTimeout(function () {
+      if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
+      iframe = null;
+    }, 260);
+  }
+
+  songStop.addEventListener('click', stopSong);
+
+  // ---- the kiss is always the last beat ----
+  function showKiss(delay) {
+    kiss.classList.remove('show');
+    if (kissTimer) window.clearTimeout(kissTimer);
+    kissTimer = window.setTimeout(function () {
+      kiss.classList.add('show');
+      kiss.setAttribute('aria-hidden', 'false');
+    }, delay);
+  }
+
   function reveal(instant) {
     if (stage.classList.contains('revealed')) return;
     stage.classList.add('revealed');
@@ -547,26 +817,75 @@
     idle.setAttribute('aria-hidden', 'true');
     idle.setAttribute('tabindex', '-1');
     hint.classList.remove('show');
+
     if (instant) {
       document.body.classList.add('no-anim');
       roses.style.opacity = '1';
       roses.style.transform = 'none';
       message.classList.add('instant');
+      forever.classList.add('instant');
+      from.classList.add('instant');
     } else {
       roses.classList.add('in');
-      spawnPetals();
+      spawnPetals(24);
     }
+
     message.setAttribute('aria-hidden', 'false');
     message.setAttribute('role', 'status');
     message.classList.add('show');
-    window.setTimeout(function () {
+
+    if (instant) {
+      forever.classList.add('show');
+      forever.setAttribute('aria-hidden', 'false');
+      from.classList.add('show');
+      from.setAttribute('aria-hidden', 'false');
+      fromDone = true;
+      kiss.classList.add('show');
+      kiss.setAttribute('aria-hidden', 'false');
+      again.classList.add('show');
+      return;
+    }
+
+    mountSong();
+    later(function () {
+      if (!stage.classList.contains('revealed')) return;
+      forever.classList.add('show');
+      forever.setAttribute('aria-hidden', 'false');
+    }, 1500);
+    showKiss(3350);
+    later(function () {
       if (stage.classList.contains('revealed')) again.classList.add('show');
-    }, instant ? 0 : 1500);
+    }, 3500);
   }
+
+  // ---- second moment: tap the roses ----
+  function rosesTap() {
+    if (!stage.classList.contains('revealed')) return;
+    if (!roses.classList.contains('in')) return;
+    spawnPetals(18);
+    if (!fromDone) {
+      fromDone = true;
+      from.classList.add('show');
+      from.setAttribute('aria-hidden', 'false');
+    } else {
+      // replay the line so it reads as a fresh beat
+      from.classList.remove('show');
+      void from.offsetWidth;
+      from.classList.add('show');
+    }
+    showKiss(1450);
+  }
+
+  roses.addEventListener('click', rosesTap);
+  roses.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rosesTap(); }
+  });
 
   function reset() {
     if (!stage.classList.contains('revealed')) return;
     stage.classList.remove('revealed');
+    clearTimers();
+    stopSong();
     idle.classList.remove('gone');
     idle.removeAttribute('aria-hidden');
     idle.setAttribute('tabindex', '0');
@@ -576,6 +895,13 @@
     message.classList.remove('show', 'instant');
     message.setAttribute('aria-hidden', 'true');
     message.removeAttribute('role');
+    forever.classList.remove('show', 'instant');
+    forever.setAttribute('aria-hidden', 'true');
+    from.classList.remove('show', 'instant');
+    from.setAttribute('aria-hidden', 'true');
+    fromDone = false;
+    kiss.classList.remove('show');
+    kiss.setAttribute('aria-hidden', 'true');
     again.classList.remove('show');
     petals.textContent = '';
     window.setTimeout(function () { if (!stage.classList.contains('revealed')) hint.classList.add('show'); }, 260);
