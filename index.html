@@ -417,8 +417,9 @@
     top: 70%;
     z-index: 6;
     display: flex;
-    align-items: center;
-    gap: 2px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
     padding: 10px 8px 10px 4px;
     border: 0;
     background: none;
@@ -727,7 +728,7 @@
     .cats.join { animation-duration: .01s !important; }
   }
 
-  .matcha-arrow { color: #a8bd86; font-size: 1.05rem; line-height: 1; }
+  .matcha-arrow { display: none; color: #a8bd86; font-size: 1.05rem; line-height: 1; }
   .matcha-text {
     font-size: clamp(.86rem, 3.7vw, 1rem);
     font-weight: 600;
