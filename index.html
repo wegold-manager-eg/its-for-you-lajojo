@@ -338,27 +338,27 @@
 
   /* ---------- the song ---------- */
   .song {
-    width: min(80vw, 300px);
-    margin-top: 0;
+    width: auto;
+    margin: 0;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
-    transform: translateY(10px);
-    transition: max-height .75s cubic-bezier(.3,.9,.4,1), margin-top .75s ease, opacity .7s ease .1s, transform .7s ease .1s;
+    transform: translateY(6px);
+    transition: max-height .7s cubic-bezier(.3,.9,.4,1), margin-top .7s ease, opacity .6s ease .05s, transform .6s ease .05s;
     pointer-events: none;
   }
-  .song.show { max-height: 240px; margin-top: clamp(4px, 1.2vh, 14px); opacity: 1; transform: none; pointer-events: auto; }
+  .song.show { max-height: 60px; margin-top: clamp(4px, 1.2vh, 12px); opacity: 1; transform: none; pointer-events: auto; }
   .song-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: .6em;
-    margin: 0 5px 5px;
+    justify-content: center;
+    gap: .45em;
+    margin: 0;
     font-weight: 600;
-    font-size: clamp(.95rem, 4.1vw, 1.12rem);
+    font-size: clamp(.9rem, 3.9vw, 1.05rem);
     color: #b57d7f;
   }
-  .song-top .song-note { display: inline-flex; align-items: center; gap: .3em; font-size: 1.15em; }
+  .song-top .song-note { display: inline-flex; align-items: center; font-size: 1.05em; opacity: .8; }
   .song-stop {
     font-family: inherit;
     font-size: inherit;
@@ -367,35 +367,23 @@
     background: rgba(255,255,255,.6);
     border: 1.4px solid rgba(197,140,142,.32);
     border-radius: 999px;
-    padding: .08em .62em .16em;
+    padding: .08em .7em .16em;
     cursor: pointer;
     -webkit-appearance: none;
   }
   .song-stop:active { transform: scale(.96); }
+  /* the player itself lives off screen: it never shows a box or a placeholder */
   .song-frame {
-    position: relative;
-    width: 100%;
-    height: 166px;
-    border-radius: 15px;
-    overflow: hidden;
-    background: #f7e6ea;
-    box-shadow: 0 12px 26px rgba(190,126,110,.18), 0 0 0 1.5px rgba(197,140,142,.22) inset;
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 320px;
+    height: 180px;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
   }
-  .song-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .song-tap {
-    display: none;
-    margin: 6px 0 0;
-    text-align: center;
-    font-size: clamp(.95rem, 4vw, 1.1rem);
-    font-weight: 600;
-    color: #b57d7f;
-  }
-  .song.need-tap .song-tap { display: block; }
-  .song.need-tap .song-frame { animation: nudgeSong 2.4s ease-in-out infinite; }
-  @keyframes nudgeSong {
-    0%, 100% { box-shadow: 0 12px 26px rgba(190,126,110,.18), 0 0 0 0 rgba(226,138,160,.55); }
-    50%      { box-shadow: 0 12px 26px rgba(190,126,110,.18), 0 0 0 7px rgba(226,138,160,0); }
-  }
+  .song-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
   /* bouquet invites a tap once it is on screen */
   #bearRoses.in { pointer-events: auto; cursor: pointer; }
@@ -824,11 +812,9 @@
 
     <div class="song" id="song">
       <div class="song-top">
-        <span class="song-note"><span aria-hidden="true">&#9834;</span></span>
-        <button class="song-stop" id="songStop" type="button">stop</button>
+        <span class="song-note" aria-hidden="true">&#9834;</span>
+        <button class="song-stop" id="songStop" type="button">play</button>
       </div>
-      <div class="song-frame" id="songFrame"></div>
-      <p class="song-tap">tap play for the song</p>
     </div>
 
     <div class="footer">
@@ -850,6 +836,7 @@
 </button>
 
 
+<div class="song-frame" id="songFrame" aria-hidden="true"></div>
 <div class="rosefall" id="rosefall" aria-hidden="true"></div>
 
 <div class="parchment" id="parchment">
@@ -932,30 +919,52 @@
     hearts.appendChild(el);
   }
 
-  function roseMarkup(c1, c2) {
-    return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">' +
-      '<circle cx="20" cy="20" r="17.5" fill="' + c1 + '"/>' +
-      '<path d="M20 20 m-10.5 0 a10.5 10.5 0 1 1 10.5 10.5 a7 7 0 1 1 -7 -7" fill="none" stroke="' + c2 + '" stroke-width="2.1" stroke-linecap="round"/>' +
-      '<path d="M20 20 m-4.6 0 a4.6 4.6 0 1 1 4.6 4.6" fill="none" stroke="' + c2 + '" stroke-width="1.7" stroke-linecap="round"/>' +
-      '</svg>';
+  function roseMarkup(c1, c2, c3) {
+    var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg">';
+    // a short stem and two leaves, so it reads as a rose and not a spiral
+    s += '<path d="M24 33 C23.4 40 22.5 47 20.7 55" fill="none" stroke="#8fa886" stroke-width="2.7" stroke-linecap="round"/>';
+    s += '<path d="M23 45.5 C18.5 41.5 12.7 41.3 9.2 44.3 C12.4 48.6 18.7 49.3 23 45.5 Z" fill="#9cb894"/>';
+    s += '<path d="M22 51.4 C26.5 47.5 32.3 47.7 35.3 50.7 C32.1 54.8 25.9 55 22 51.4 Z" fill="#87a57e"/>';
+    // outer petals
+    s += '<g stroke="' + c3 + '" stroke-width=".75" stroke-opacity=".5">';
+    for (var i = 0; i < 5; i++) {
+      s += '<ellipse cx="24" cy="15.4" rx="8.7" ry="9.5" fill="' + c1 + '" transform="rotate(' + (i * 72) + ' 24 24)"/>';
+    }
+    s += '</g>';
+    // inner petals
+    s += '<g stroke="' + c3 + '" stroke-width=".6" stroke-opacity=".38">';
+    for (var j = 0; j < 4; j++) {
+      s += '<ellipse cx="24" cy="19.2" rx="5.8" ry="6.6" fill="' + c2 + '" transform="rotate(' + (36 + j * 90) + ' 24 24)"/>';
+    }
+    s += '</g>';
+    // the tight heart of the bloom
+    s += '<circle cx="24" cy="24" r="4.3" fill="' + c3 + '"/>';
+    s += '<path d="M24 24 m-2 0 a2 2 0 1 1 2 2" fill="none" stroke="' + c1 + '" stroke-width="1.25" stroke-linecap="round" stroke-opacity=".9"/>';
+    s += '</svg>';
+    return s;
   }
 
   function spawnRoses(count, spread) {
     if (reduced) return;
-    var palette = [['#f6a8ba', '#c9536f'], ['#fbc4cb', '#e07f97'], ['#ef93a7', '#b8455f'], ['#f9b9c6', '#d1647f']];
+    var palette = [
+      ['#f9bccb', '#f1a0b4', '#c95977'],
+      ['#fdd3d6', '#f6b3bd', '#d4738c'],
+      ['#f6a3b6', '#e7859d', '#b2455f'],
+      ['#fbc7cd', '#f2a3b0', '#cd6680']
+    ];
     for (var i = 0; i < count; i++) {
       var el = document.createElement('i');
-      var size = 17 + Math.random() * 25;
+      var size = 13 + Math.random() * 14;
       el.style.width = size + 'px';
-      el.style.height = size + 'px';
-      el.style.left = (Math.random() * 96) + '%';
-      el.style.zIndex = String(1 + Math.floor(Math.random() * 3));
+      el.style.height = (size * 1.2) + 'px';
+      el.style.left = (Math.random() * 94) + '%';
+      el.style.zIndex = String(1 + Math.floor(Math.random() * 2));
       var c = palette[Math.floor(Math.random() * palette.length)];
-      el.innerHTML = roseMarkup(c[0], c[1]);
+      el.innerHTML = roseMarkup(c[0], c[1], c[2]);
       el.style.setProperty('--dur', (5.4 + Math.random() * 3.6) + 's');
       el.style.setProperty('--delay', (Math.random() * (spread || 1.8)) + 's');
-      el.style.setProperty('--dx', (Math.random() * 150 - 75) + 'px');
-      el.style.setProperty('--rot', (Math.random() * 280 - 140) + 'deg');
+      el.style.setProperty('--dx', (Math.random() * 130 - 65) + 'px');
+      el.style.setProperty('--rot', (Math.random() * 220 - 110) + 'deg');
       el.addEventListener('animationend', function () { this.remove(); });
       rosefall.appendChild(el);
     }
@@ -981,7 +990,14 @@
     }
   }
 
-  // ---- the song: a SoundCloud player, mounted on the tap ----
+  // ---- the song: a SoundCloud player that stays out of sight behind one pill ----
+  var widget = null;
+  var songReady = false;
+
+  function setPill() {
+    songStop.textContent = scPlaying ? 'stop' : 'play';
+  }
+
   function mountSong() {
     if (iframe) return;
     try {
@@ -989,6 +1005,8 @@
       iframe.setAttribute('allow', 'autoplay; encrypted-media');
       iframe.setAttribute('scrolling', 'no');
       iframe.setAttribute('frameborder', 'no');
+      iframe.setAttribute('tabindex', '-1');
+      iframe.setAttribute('aria-hidden', 'true');
       iframe.setAttribute('title', 'the song');
       iframe.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(TRACK) +
         '&color=%23c25670&auto_play=true&hide_related=true&show_comments=false' +
@@ -1001,51 +1019,65 @@
     }
   }
 
-  // does the widget actually start on its own? if not, say so gently
+  // the pill only ever appears once the player is really there and can be started
   function listenToWidget(frame) {
     function attach() {
       try {
-        var w = SC.Widget(frame);
-        w.bind(SC.Widget.Events.PLAY, function () {
-          scPlaying = true;
-          song.classList.remove('need-tap');
+        widget = SC.Widget(frame);
+        widget.bind(SC.Widget.Events.READY, function () {
+          songReady = true;
           if (scTimer) { window.clearTimeout(scTimer); scTimer = null; }
+          revealSong();
+          window.setTimeout(setPill, 1200);
         });
-        w.bind(SC.Widget.Events.READY, function () {
-          if (scTimer) window.clearTimeout(scTimer);
-          scTimer = window.setTimeout(function () {
-            if (!scPlaying && iframe) song.classList.add('need-tap');
-          }, 2500);
+        widget.bind(SC.Widget.Events.PLAY, function () {
+          scPlaying = true;
+          if (scTimer) { window.clearTimeout(scTimer); scTimer = null; }
+          revealSong();
+          setPill();
         });
+        widget.bind(SC.Widget.Events.PAUSE, function () { scPlaying = false; setPill(); });
+        widget.bind(SC.Widget.Events.FINISH, function () { scPlaying = false; setPill(); });
       } catch (e) {}
-      if (scTimer) window.clearTimeout(scTimer);
-      scTimer = window.setTimeout(function () {
-        if (!scPlaying && iframe) song.classList.add('need-tap');
-      }, 14000);
     }
     if (window.SC && window.SC.Widget) { attach(); return; }
     var tag = document.createElement('script');
     tag.src = SC_API;
     tag.onload = attach;
-    tag.onerror = function () {
-      if (scTimer) window.clearTimeout(scTimer);
-      scTimer = window.setTimeout(function () {
-        if (!scPlaying && iframe) song.classList.add('need-tap');
-      }, 1200);
-    };
+    tag.onerror = function () { hideSong(); };
     document.head.appendChild(tag);
+  }
+
+  function revealSong() {
+    if (song.style.display === 'none') return;
+    song.classList.add('show');
+    setPill();
+  }
+
+  // nothing to show until the player answers; if it never does, show nothing at all
+  function showSong() {
+    if (scTimer) { window.clearTimeout(scTimer); scTimer = null; }
+    if (songReady) { revealSong(); return; }
+    scTimer = window.setTimeout(function () {
+      scTimer = null;
+      if (!songReady) hideSong();
+    }, 9000);
   }
 
   function hideSong() {
     song.classList.remove('show');
     song.style.display = 'none';
+    scPlaying = false;
+    widget = null;
+    songReady = false;
     if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
     iframe = null;
   }
 
   function stopSong() {
-    song.classList.remove('show', 'need-tap');
+    song.classList.remove('show');
     scPlaying = false;
+    widget = null;
     if (scTimer) { window.clearTimeout(scTimer); scTimer = null; }
     window.setTimeout(function () {
       if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
@@ -1053,7 +1085,11 @@
     }, 260);
   }
 
-  songStop.addEventListener('click', stopSong);
+  songStop.addEventListener('click', function () {
+    if (scPlaying) { stopSong(); return; }
+    try { if (widget) widget.play(); } catch (e) {}
+    window.setTimeout(function () { if (!scPlaying) setPill(); }, 900);
+  });
 
   // ---- the note at the side, and the verses ----
   var note = document.getElementById('note');
@@ -1124,8 +1160,8 @@
       from.classList.add('instant');
     } else {
       roses.classList.add('in');
-      spawnRoses(20, 1.6);
-      later(function () { if (stage.classList.contains('revealed')) spawnRoses(10, 2.2); }, 850);
+      spawnRoses(12, 1.6);
+      later(function () { if (stage.classList.contains('revealed')) spawnRoses(5, 2.2); }, 850);
       spawnPetals(12);
     }
 
@@ -1145,7 +1181,7 @@
 
     mountSong();
     later(function () {
-      if (stage.classList.contains('revealed')) song.classList.add('show');
+      if (stage.classList.contains('revealed')) showSong();
     }, 3900);
     showKiss(3250);
     later(function () {
@@ -1184,6 +1220,9 @@
     stage.classList.remove('revealed');
     clearTimers();
     stopSong();
+    song.style.display = '';
+    song.classList.remove('show', 'need-tap');
+    songReady = false;
     idle.classList.remove('gone');
     idle.removeAttribute('aria-hidden');
     idle.setAttribute('tabindex', '0');
