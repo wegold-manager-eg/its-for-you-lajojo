@@ -695,23 +695,36 @@
     0%, 100% { transform: rotate(0deg); }
     50%      { transform: rotate(-8deg); }
   }
-  .cats.away {
-    opacity: 0;
-    transform: translateX(150%);
+  /* tapped: the pair climbs up and settles on the bear */
+  .cats.join {
+    animation: catClimb 1.55s cubic-bezier(.3,.9,.35,1) forwards;
     pointer-events: none;
-    transition: opacity .7s ease .5s, transform 1.25s cubic-bezier(.45,.05,.6,1);
   }
-  .cats.away svg { animation: catWalk .3s ease-in-out infinite; }
-  @keyframes catWalk {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-3px); }
+  .cats.join svg { animation: catSquash .46s ease-in-out infinite; }
+  .cats.joined {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+    pointer-events: none;
+  }
+  @keyframes catSquash {
+    0%, 100% { transform: scale(1, 1); }
+    46%      { transform: scale(1.05, .95); }
+  }
+  @keyframes catClimb {
+    0%   { transform: translate(0, 0); }
+    20%  { transform: translate(calc(var(--dx) * .17), calc(var(--dy) * .17 - 18px)); }
+    33%  { transform: translate(calc(var(--dx) * .25), calc(var(--dy) * .25)); }
+    60%  { transform: translate(calc(var(--dx) * .57), calc(var(--dy) * .57 - 22px)); }
+    73%  { transform: translate(calc(var(--dx) * .65), calc(var(--dy) * .65)); }
+    91%  { transform: translate(calc(var(--dx) * .99), calc(var(--dy) * .99 - 9px)); }
+    100% { transform: translate(var(--dx), var(--dy)); }
   }
   @media (max-height: 640px) {
     .cats svg { width: 76px; height: 55px; }
     .cats { padding: 9px 10px; right: 0; bottom: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .cats .heart, .cats .tail-a, .cats .tail-b, .cats.away svg { animation: none !important; }
+    .cats .heart, .cats .tail-a, .cats .tail-b, .cats.join svg { animation: none !important; }
+    .cats.join { animation-duration: .01s !important; }
   }
 
   .matcha-arrow { color: #a8bd86; font-size: 1.05rem; line-height: 1; }
@@ -1444,6 +1457,7 @@
   var pocketRose = document.getElementById('pocketRose');
   var cats = document.getElementById('cats');
   var catsGone = false;
+  var catsJoined = false;
   (function buildStoryBears() {
     var src = bearRoses ? bearRoses.querySelector('svg') : null;
     if (src && bearTwo && !bearTwo.querySelector('svg')) {
@@ -2042,14 +2056,49 @@
     });
   }
 
-  // the cats: tap either of them and they walk off together
-  function catsLeave() {
-    if (!cats || catsGone) return;
-    catsGone = true;
-    cats.classList.add('away');
-    cats.setAttribute('aria-hidden', 'true');
+  // the cats: tap either of them and the pair climbs up to sit with the bear
+  function catsPlace() {
+    if (!cats) return false;
+    var box = null;
+    if (bearRoses && bearRoses.getBoundingClientRect().width) box = bearRoses.getBoundingClientRect();
+    if (!box && bearsWrap) box = bearsWrap.getBoundingClientRect();
+    if (!box || !box.width) return false;
+    var w = cats.offsetWidth, h = cats.offsetHeight;
+    if (!w) return false;
+    var cs = window.getComputedStyle(cats);
+    var baseLeft = window.innerWidth - (parseFloat(cs.right) || 0) - w;
+    var baseTop = window.innerHeight - (parseFloat(cs.bottom) || 0) - h;
+    // on his left shoulder, so the bubbles above his head and the paw stay clear
+    var tx = box.left + box.width * 0.02 - w * 0.46;
+    var ty = box.top + box.height * 0.30 - h * 0.55;
+    tx = Math.max(4, Math.min(window.innerWidth - w - 4, tx));
+    ty = Math.max(4, ty);
+    cats.style.setProperty('--dx', Math.round(tx - baseLeft) + 'px');
+    cats.style.setProperty('--dy', Math.round(ty - baseTop) + 'px');
+    return true;
   }
-  if (cats) cats.addEventListener('click', catsLeave);
+  function catsJoin() {
+    if (!cats || catsGone) return;
+    if (!catsPlace()) return;
+    catsGone = true;
+    catsJoined = true;
+    cats.setAttribute('aria-hidden', 'true');
+    cats.classList.add('join');
+  }
+  if (cats) {
+    cats.addEventListener('click', catsJoin);
+    cats.addEventListener('animationend', function (e) {
+      if (e.animationName !== 'catClimb') return;
+      cats.classList.remove('join');
+      cats.classList.add('joined');
+    });
+  }
+  window.addEventListener('resize', function () {
+    if (!catsJoined || !cats) return;
+    cats.classList.remove('join');
+    cats.classList.add('joined');
+    catsPlace();
+  });
 
   roses.addEventListener('click', rosesTap);
   roses.addEventListener('keydown', function (e) {
@@ -2095,9 +2144,12 @@
     if (pocketPaw) pocketPaw.classList.remove('dip');
     if (pocketRose) pocketRose.classList.remove('grow', 'offer');
     if (cats) {
-      cats.classList.remove('in', 'away');
+      cats.classList.remove('in', 'join', 'joined');
+      cats.style.removeProperty('--dx');
+      cats.style.removeProperty('--dy');
       cats.setAttribute('aria-hidden', 'true');
       catsGone = false;
+      catsJoined = false;
     }
     if (bubMore) bubMore.classList.remove('show');
     if (bubStop) bubStop.classList.remove('show');
