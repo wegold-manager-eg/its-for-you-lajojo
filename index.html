@@ -1116,7 +1116,10 @@
           songReady = true;
           if (scTimer) { window.clearTimeout(scTimer); scTimer = null; }
           revealSong();
-          window.setTimeout(setPill, 1200);
+          window.setTimeout(function () {
+            if (!scPlaying && widget) { try { widget.play(); } catch (e) {} }
+            window.setTimeout(setPill, 900);
+          }, 400);
         });
         widget.bind(SC.Widget.Events.PLAY, function () {
           scPlaying = true;
@@ -1363,11 +1366,20 @@
     window.setTimeout(kill, 1400);
   }
 
-  document.addEventListener('pointerdown', function (e) {
+  var lastKiss = { t: 0, x: -999, y: -999 };
+
+  function kissAt(x, y) {
+    if (typeof x !== 'number' || (!x && !y)) return;
     if (card.classList.contains('open')) return;
-    if (typeof e.clientX !== 'number' || (!e.clientX && !e.clientY)) return;
-    dropKiss(e.clientX, e.clientY);
-  }, { passive: true });
+    var now = Date.now();
+    if (now - lastKiss.t < 550 && Math.abs(x - lastKiss.x) < 10 && Math.abs(y - lastKiss.y) < 10) return;
+    lastKiss = { t: now, x: x, y: y };
+    dropKiss(x, y);
+  }
+
+  document.addEventListener('pointerdown', function (e) { kissAt(e.clientX, e.clientY); }, { passive: true });
+  document.addEventListener('mousedown', function (e) { kissAt(e.clientX, e.clientY); }, { passive: true });
+  document.addEventListener('click', function (e) { kissAt(e.clientX, e.clientY); }, true);
 
   // ---- the card she can keep ----
   var CARD_W = 1080, CARD_H = 1350;
