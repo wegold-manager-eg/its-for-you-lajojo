@@ -363,6 +363,42 @@
 
   .no-anim .bear, .no-anim .message, .no-anim .again, .no-anim .hint { transition: none !important; }
 
+  /* ---------- together, in hours ---------- */
+  .together {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: .02em;
+    margin: 0 0 clamp(2px, .9vh, 10px);
+    opacity: 0;
+    transition: opacity .6s ease .1s;
+    text-align: center;
+  }
+  .stage.revealed .together { display: flex; }
+  .together.show { opacity: 1; }
+  .tg-word {
+    font-size: clamp(1.02rem, 4.3vw, 1.28rem);
+    font-weight: 600;
+    color: #b57d7f;
+    letter-spacing: .03em;
+  }
+  .tg-num {
+    display: inline-block;
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #c25670;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    text-shadow: 0 2px 0 rgba(255,255,255,.6);
+  }
+  .tg-unit {
+    font-size: clamp(.95rem, 4vw, 1.15rem);
+    font-weight: 600;
+    color: #b57d7f;
+    margin-left: .18em;
+  }
+
   /* ---------- from laroro ---------- */
   .from {
     display: none;
@@ -660,6 +696,11 @@
     <div class="message" id="message" aria-hidden="true">
       <div class="mline mline-1" id="mline1"></div>
       <div class="mline mline-2" id="mline2"></div>
+    </div>
+
+    <div class="together" id="together">
+      <span class="tg-word">Together</span>
+      <span><span class="tg-num" id="tgNum">0</span><span class="tg-unit">hours</span></span>
     </div>
 
     <div class="bears">
@@ -969,6 +1010,41 @@
   var scPlaying = false;
   var scTimer = null;
   var fromDone = false;
+  var tgNum = document.getElementById('tgNum');
+  var together = document.getElementById('together');
+
+  // midnight on 21 September 2026 in Cairo, worked out from the zone itself
+  var TG_START = (function () {
+    var y = 2026, mo = 8, d = 21;
+    var base = Date.UTC(y, mo, d, 0, 0, 0);
+    var t = base;
+    try {
+      var fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Africa/Cairo', hour12: false,
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      for (var i = 0; i < 3; i++) {
+        var p = {};
+        fmt.formatToParts(new Date(t)).forEach(function (x) { p[x.type] = x.value; });
+        var seen = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+        var diff = base - seen;
+        if (!diff) break;
+        t += diff;
+      }
+    } catch (e) {}
+    return t;
+  })();
+
+  function tickTogether() {
+    if (!tgNum) return;
+    var hrs = Math.floor((Date.now() - TG_START) / 3600000);
+    if (hrs < 0) hrs = 0;
+    var txt = hrs.toLocaleString('en-US');
+    if (tgNum.textContent !== txt) tgNum.textContent = txt;
+  }
+  tickTogether();
+  window.setInterval(tickTogether, 1000);
 
   function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
   function clearTimers() {
@@ -1259,6 +1335,8 @@
     message.setAttribute('aria-hidden', 'false');
     message.setAttribute('role', 'status');
     message.classList.add('show');
+    tickTogether();
+    together.classList.add('show');
 
     if (instant) {
       from.classList.add('show');
@@ -1336,6 +1414,7 @@
     kiss.classList.remove('show');
     kiss.setAttribute('aria-hidden', 'true');
     endrow.classList.remove('show');
+    together.classList.remove('show');
     note.classList.remove('show');
     closeCard();
     closeParchment();
