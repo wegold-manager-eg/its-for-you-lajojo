@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -408,6 +408,147 @@
     50%      { filter: drop-shadow(0 0 9px rgba(240,150,175,.75)); }
   }
 
+  /* ---------- the little note at the side ---------- */
+  .note {
+    position: absolute;
+    right: 2px;
+    top: 46%;
+    width: 62px;
+    height: 74px;
+    padding: 0;
+    border: 1.5px solid rgba(197,140,142,.35);
+    border-radius: 4px 10px 10px 4px;
+    background: linear-gradient(168deg, #fffaf0 0%, #f7e9d4 100%);
+    box-shadow: 0 8px 18px rgba(190,126,110,.22);
+    cursor: pointer;
+    -webkit-appearance: none;
+    transform: translateX(130%) rotate(-6deg);
+    transition: transform .9s cubic-bezier(.2,1.1,.35,1), opacity .6s ease;
+    opacity: 0;
+    z-index: 4;
+    font-family: inherit;
+    color: #b3688a;
+  }
+  .note.show { transform: translateX(0) rotate(-6deg); opacity: 1; }
+  .note:active { transform: translateX(0) rotate(-6deg) scale(.96); }
+  .note::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 14px; height: 100%;
+    background: linear-gradient(90deg, rgba(214,180,140,.35), rgba(214,180,140,0));
+    border-radius: 3px 0 0 3px;
+  }
+  .note .note-seal {
+    position: absolute;
+    right: 9px;
+    bottom: 11px;
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #d97b90, #b8455f);
+    box-shadow: 0 1px 2px rgba(140,60,80,.35);
+    font-size: 10px;
+    line-height: 17px;
+    text-align: center;
+    color: #fff4f6;
+  }
+  .note .note-lines { position: absolute; left: 20px; right: 10px; top: 16px; }
+  .note .note-lines i {
+    display: block;
+    height: 1.5px;
+    margin-bottom: 7px;
+    border-radius: 2px;
+    background: rgba(190,150,150,.45);
+  }
+  .note .note-lines i:nth-child(3) { width: 62%; }
+
+  /* ---------- the parchment ---------- */
+  .parchment {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 18px;
+    background: rgba(84,54,44,.34);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .parchment.open { display: flex; animation: fadeIn .32s ease forwards; }
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  .parchment-card {
+    position: relative;
+    width: min(88vw, 366px);
+    max-height: 78vh;
+    overflow: auto;
+    padding: 30px 22px 18px;
+    border-radius: 8px;
+    transform: rotate(-1.1deg);
+    color: #5b3a2c;
+    background-color: #f4e6c9;
+    background-image:
+      radial-gradient(120% 90% at 8% 4%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 46%),
+      radial-gradient(90% 70% at 96% 96%, rgba(184,140,92,.42) 0%, rgba(184,140,92,0) 55%),
+      radial-gradient(60% 50% at 20% 88%, rgba(196,156,104,.30) 0%, rgba(196,156,104,0) 60%),
+      repeating-linear-gradient(96deg, rgba(168,128,86,.09) 0 2px, rgba(255,255,255,0) 2px 6px),
+      repeating-linear-gradient(4deg, rgba(168,128,86,.07) 0 1px, rgba(255,255,255,0) 1px 5px);
+    box-shadow: 0 18px 40px rgba(84,54,44,.32), inset 0 0 0 1px rgba(150,110,70,.28), inset 0 0 26px rgba(160,118,72,.28);
+    animation: parchmentIn .45s cubic-bezier(.2,1.1,.35,1) forwards;
+  }
+  @keyframes parchmentIn {
+    from { opacity: 0; transform: rotate(-1.1deg) scale(.94) translateY(10px); }
+    to   { opacity: 1; transform: rotate(-1.1deg) scale(1) translateY(0); }
+  }
+  .parchment-card::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(150,110,70,.22);
+    border-radius: 5px;
+    pointer-events: none;
+  }
+  .verse {
+    margin: 0;
+    font-family: "Amiri", "Scheherazade New", "Traditional Arabic", "Times New Roman", serif;
+    font-size: clamp(1.3rem, 5.6vw, 1.62rem);
+    line-height: 2.05;
+    text-align: center;
+    direction: rtl;
+    color: #4e3123;
+    text-shadow: 0 1px 0 rgba(255,255,255,.45);
+  }
+  .verse-more {
+    display: block;
+    margin: 20px auto 4px;
+    padding: .18em .9em .26em;
+    font-family: "Amiri", serif;
+    font-size: clamp(1rem, 4.2vw, 1.15rem);
+    color: #8a5b46;
+    background: rgba(255,255,255,.35);
+    border: 1px solid rgba(150,110,70,.35);
+    border-radius: 999px;
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
+  .verse-more:active { transform: scale(.97); }
+  .parchment-x {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: #8a5b46;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+
   /* ---------- short screens ---------- */
   @media (max-height: 800px) {
     .bears { width: min(62vw, 262px); }
@@ -439,6 +580,8 @@
     .message span { animation-duration: .01s !important; animation-delay: 0s !important; }
     .petal { display: none; }
     .rosefall { display: none; }
+    .note { transition: opacity .3s ease; }
+    .parchment-card { animation-duration: .01s; }
     #bearRoses.in { animation-duration: .01s; }
     #bearRoses.in .roses { animation: none !important; }
     .kiss.show { animation-duration: .01s !important; }
@@ -701,7 +844,21 @@
   </div>
 </div>
 
+<button class="note" id="note" type="button" aria-label="a note for you">
+  <span class="note-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="note-seal" aria-hidden="true">&#10086;</span>
+</button>
+
+
 <div class="rosefall" id="rosefall" aria-hidden="true"></div>
+
+<div class="parchment" id="parchment">
+  <div class="parchment-card" role="dialog" aria-modal="true" aria-label="a verse">
+    <button class="parchment-x" id="parchmentX" type="button" aria-label="close">&times;</button>
+    <p class="verse" id="verse" dir="rtl" lang="ar"></p>
+    <button class="verse-more" id="verseMore" type="button">&#1576;&#1610;&#1578; &#1578;&#1575;&#1606;&#1610;</button>
+  </div>
+</div>
 
 <div class="petals" id="petals" aria-hidden="true"></div>
 
@@ -898,6 +1055,49 @@
 
   songStop.addEventListener('click', stopSong);
 
+  // ---- the note at the side, and the verses ----
+  var note = document.getElementById('note');
+  var parchment = document.getElementById('parchment');
+  var verseEl = document.getElementById('verse');
+  var verseMore = document.getElementById('verseMore');
+  var parchmentX = document.getElementById('parchmentX');
+  var VERSES = [
+    'أمرُّ على الديارِ ديارِ ليلى أُقبِّلُ ذا الجدارَ وذا الجدارا وما حبُّ الديارِ شغفنَ قلبي ولكن حبُّ من سكنَ الديارا',
+    'وإني لأهوى النومَ في غيرِ حينِه لعلَّ لقاءً في المنامِ يكونُ',
+    'ولقد ذكرتُكِ والرماحُ نواهلٌ مني وبيضُ الهندِ تقطرُ من دمي فوددتُ تقبيلَ السيوفِ لأنها لمعتْ كبارقِ ثغركِ المتبسّمِ',
+    'أضحى التنائي بديلاً من تدانينا ونابَ عن طيبِ لقيانا تجافينا',
+    'بلى أنا مشتاقٌ وعنديَ لوعةٌ ولكنَّ مثلي لا يُذاعُ له سرُّ',
+    'وأولُ ما قادَ المودّةَ بيننا بوادي بغيضٍ يا بثينَ سبابُ',
+    'أنتِ النعيمُ لقلبي والعذابُ لهُ فما أمرُّكِ في قلبي وأحلاكِ'
+  ];
+  var verseIndex = -1;
+
+  function pickVerse() {
+    var i = verseIndex;
+    if (VERSES.length > 1) {
+      while (i === verseIndex) { i = Math.floor(Math.random() * VERSES.length); }
+    } else { i = 0; }
+    verseIndex = i;
+    verseEl.textContent = VERSES[i];
+    verseEl.setAttribute('lang', 'ar');
+  }
+
+  function openParchment() {
+    pickVerse();
+    parchment.classList.add('open');
+    parchment.setAttribute('aria-hidden', 'false');
+  }
+  function closeParchment() {
+    parchment.classList.remove('open');
+    parchment.setAttribute('aria-hidden', 'true');
+  }
+
+  note.addEventListener('click', openParchment);
+  verseMore.addEventListener('click', pickVerse);
+  parchmentX.addEventListener('click', closeParchment);
+  parchment.addEventListener('click', function (e) { if (e.target === parchment) closeParchment(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeParchment(); });
+
   // ---- the kiss is always the last beat ----
   function showKiss(delay) {
     kiss.classList.remove('show');
@@ -949,6 +1149,9 @@
     }, 3900);
     showKiss(3250);
     later(function () {
+      if (stage.classList.contains('revealed')) note.classList.add('show');
+    }, 4650);
+    later(function () {
       if (stage.classList.contains('revealed')) again.classList.add('show');
     }, 3400);
   }
@@ -996,6 +1199,8 @@
     kiss.classList.remove('show');
     kiss.setAttribute('aria-hidden', 'true');
     again.classList.remove('show');
+    note.classList.remove('show');
+    closeParchment();
     petals.textContent = '';
     rosefall.textContent = '';
     window.setTimeout(function () { if (!stage.classList.contains('revealed')) hint.classList.add('show'); }, 260);
