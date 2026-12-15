@@ -233,6 +233,9 @@
     transition: opacity .5s ease, transform .5s ease;
     cursor: pointer;
     -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    gap: .4em;
   }
   .again.show { opacity: .95; transform: translate(-50%, 0); pointer-events: auto; }
   .again:active { transform: translate(-50%, 1px) scale(.97); }
@@ -272,7 +275,7 @@
   <div class="hearts" id="hearts" aria-hidden="true"></div>
 
   <div class="scene">
-    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <div class="message" id="message" aria-hidden="true"></div>
 
     <div class="bears">
       <!-- the bear you tap -->
@@ -472,7 +475,7 @@
       </svg>
     </div>
 
-    <button class="again" id="again" type="button">again ↺</button>
+    <button class="again" id="again" type="button"><span>again</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 12a8.2 8.2 0 1 1-2.5-5.9M20.5 3.6v5.2h-5.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </div>
@@ -523,7 +526,7 @@
     for (var p = 0; p < 24; p++) {
       var petal = document.createElement('div');
       petal.className = 'petal';
-      var w = 8 + Math.random() * 9;
+      var w = 6.5 + Math.random() * 6.5;
       petal.style.width = w + 'px';
       petal.style.height = (w * 0.82) + 'px';
       petal.style.left = (Math.random() * 100) + '%';
@@ -553,6 +556,8 @@
       roses.classList.add('in');
       spawnPetals();
     }
+    message.setAttribute('aria-hidden', 'false');
+    message.setAttribute('role', 'status');
     message.classList.add('show');
     window.setTimeout(function () {
       if (stage.classList.contains('revealed')) again.classList.add('show');
@@ -569,6 +574,8 @@
     roses.style.opacity = '';
     roses.style.transform = '';
     message.classList.remove('show', 'instant');
+    message.setAttribute('aria-hidden', 'true');
+    message.removeAttribute('role');
     again.classList.remove('show');
     petals.textContent = '';
     window.setTimeout(function () { if (!stage.classList.contains('revealed')) hint.classList.add('show'); }, 260);
