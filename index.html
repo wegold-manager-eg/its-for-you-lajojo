@@ -358,7 +358,7 @@
     font-size: clamp(.95rem, 4.1vw, 1.12rem);
     color: #b57d7f;
   }
-  .song-top .note { display: inline-flex; align-items: center; gap: .3em; }
+  .song-top .song-note { display: inline-flex; align-items: center; gap: .3em; font-size: 1.15em; }
   .song-stop {
     font-family: inherit;
     font-size: inherit;
@@ -824,7 +824,7 @@
 
     <div class="song" id="song">
       <div class="song-top">
-        <span class="note"><span aria-hidden="true">&#9834;</span></span>
+        <span class="song-note"><span aria-hidden="true">&#9834;</span></span>
         <button class="song-stop" id="songStop" type="button">stop</button>
       </div>
       <div class="song-frame" id="songFrame"></div>
