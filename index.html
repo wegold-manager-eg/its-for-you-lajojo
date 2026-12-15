@@ -338,7 +338,7 @@
 
   /* ---------- the song ---------- */
   .song {
-    width: min(64vw, 240px);
+    width: min(80vw, 300px);
     margin-top: 0;
     max-height: 0;
     overflow: hidden;
@@ -347,7 +347,7 @@
     transition: max-height .75s cubic-bezier(.3,.9,.4,1), margin-top .75s ease, opacity .7s ease .1s, transform .7s ease .1s;
     pointer-events: none;
   }
-  .song.show { max-height: 210px; margin-top: clamp(4px, 1.2vh, 14px); opacity: 1; transform: none; pointer-events: auto; }
+  .song.show { max-height: 240px; margin-top: clamp(4px, 1.2vh, 14px); opacity: 1; transform: none; pointer-events: auto; }
   .song-top {
     display: flex;
     align-items: center;
@@ -375,13 +375,27 @@
   .song-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: 166px;
     border-radius: 15px;
     overflow: hidden;
     background: #f7e6ea;
     box-shadow: 0 12px 26px rgba(190,126,110,.18), 0 0 0 1.5px rgba(197,140,142,.22) inset;
   }
   .song-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .song-tap {
+    display: none;
+    margin: 6px 0 0;
+    text-align: center;
+    font-size: clamp(.95rem, 4vw, 1.1rem);
+    font-weight: 600;
+    color: #b57d7f;
+  }
+  .song.need-tap .song-tap { display: block; }
+  .song.need-tap .song-frame { animation: nudgeSong 2.4s ease-in-out infinite; }
+  @keyframes nudgeSong {
+    0%, 100% { box-shadow: 0 12px 26px rgba(190,126,110,.18), 0 0 0 0 rgba(226,138,160,.55); }
+    50%      { box-shadow: 0 12px 26px rgba(190,126,110,.18), 0 0 0 7px rgba(226,138,160,0); }
+  }
 
   /* bouquet invites a tap once it is on screen */
   #bearRoses.in { pointer-events: auto; cursor: pointer; }
@@ -401,7 +415,8 @@
     .message .mline-2 { font-size: clamp(1.06rem, 4.9vw, 1.5rem); }
     .from { font-size: clamp(1.08rem, 5vw, 1.55rem); min-height: 1.55rem; }
     .kiss { height: 2.9rem; }
-    .song { width: min(52vw, 190px); }
+    .song { width: min(66vw, 240px); }
+    .song-frame { height: 150px; }
     .footer { min-height: 3.7rem; }
   }
   @media (max-height: 640px) {
@@ -411,7 +426,8 @@
     .from { font-size: clamp(.98rem, 4.4vw, 1.2rem); min-height: 1.3rem; }
     .kiss { height: 2.3rem; }
     .kiss svg { width: 42px; }
-    .song { width: min(40vw, 140px); margin-top: 4px; }
+    .song { width: min(58vw, 200px); margin-top: 4px; }
+    .song-frame { height: 136px; }
     .song-top { font-size: .95rem; }
     .footer { min-height: 3rem; }
     .stage { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
@@ -665,10 +681,11 @@
 
     <div class="song" id="song">
       <div class="song-top">
-        <span class="note"><span aria-hidden="true">&#9834;</span><span>حبيتك</span></span>
+        <span class="note"><span aria-hidden="true">&#9834;</span></span>
         <button class="song-stop" id="songStop" type="button">stop</button>
       </div>
       <div class="song-frame" id="songFrame"></div>
+      <p class="song-tap">tap play for the song</p>
     </div>
 
     <div class="footer">
@@ -693,7 +710,8 @@
   var TEXT = 'its for you lajojo';
   var LINE = '4:44 i love you forever';
   var FROM = 'from laroro';
-  var VIDEO = 'Ybx7w_nSgv4';
+  var TRACK = 'https://api.soundcloud.com/tracks/1717789932';
+  var SC_API = 'https://w.soundcloud.com/player/api.js';
 
   var stage = document.querySelector('.stage');
   var idle = document.getElementById('bearIdle');
@@ -716,6 +734,8 @@
   var timers = [];
   var kissTimer = null;
   var iframe = null;
+  var scPlaying = false;
+  var scTimer = null;
   var fromDone = false;
 
   function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
@@ -804,23 +824,52 @@
     }
   }
 
-  // ---- the song: a small YouTube player, mounted on the tap ----
+  // ---- the song: a SoundCloud player, mounted on the tap ----
   function mountSong() {
     if (iframe) return;
     try {
       iframe = document.createElement('iframe');
-      iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
-      iframe.setAttribute('allowfullscreen', '');
-      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      iframe.setAttribute('title', '\u062d\u0628\u064a\u062a\u0643 \u2014 Fadel Chaker');
-      iframe.src = 'https://www.youtube.com/embed/' + VIDEO +
-        '?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1' +
-        (location.origin ? '&origin=' + encodeURIComponent(location.origin) : '');
+      iframe.setAttribute('allow', 'autoplay; encrypted-media');
+      iframe.setAttribute('scrolling', 'no');
+      iframe.setAttribute('frameborder', 'no');
+      iframe.setAttribute('title', 'the song');
+      iframe.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(TRACK) +
+        '&color=%23c25670&auto_play=true&hide_related=true&show_comments=false' +
+        '&show_user=true&show_reposts=false&show_teaser=false&visual=false';
       iframe.addEventListener('error', function () { hideSong(); });
       songFrame.appendChild(iframe);
+      listenToWidget(iframe);
     } catch (e) {
       hideSong();
     }
+  }
+
+  // does the widget actually start on its own? if not, say so gently
+  function listenToWidget(frame) {
+    function attach() {
+      try {
+        var w = SC.Widget(frame);
+        w.bind(SC.Widget.Events.PLAY, function () {
+          scPlaying = true;
+          song.classList.remove('need-tap');
+        });
+      } catch (e) {}
+      if (scTimer) window.clearTimeout(scTimer);
+      scTimer = window.setTimeout(function () {
+        if (!scPlaying && iframe) song.classList.add('need-tap');
+      }, 3200);
+    }
+    if (window.SC && window.SC.Widget) { attach(); return; }
+    var tag = document.createElement('script');
+    tag.src = SC_API;
+    tag.onload = attach;
+    tag.onerror = function () {
+      if (scTimer) window.clearTimeout(scTimer);
+      scTimer = window.setTimeout(function () {
+        if (!scPlaying && iframe) song.classList.add('need-tap');
+      }, 1200);
+    };
+    document.head.appendChild(tag);
   }
 
   function hideSong() {
@@ -831,13 +880,9 @@
   }
 
   function stopSong() {
-    if (iframe && iframe.contentWindow) {
-      try {
-        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-        iframe.contentWindow.postMessage('{"event":"command","func":"stopVideo","args":""}', '*');
-      } catch (e) {}
-    }
-    song.classList.remove('show');
+    song.classList.remove('show', 'need-tap');
+    scPlaying = false;
+    if (scTimer) { window.clearTimeout(scTimer); scTimer = null; }
     window.setTimeout(function () {
       if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
       iframe = null;
