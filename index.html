@@ -430,7 +430,47 @@
   .matcha.held { cursor: grabbing; transition: none; }
   .matcha.gone { opacity: 0; pointer-events: none; }
   .matcha svg { width: 62px; height: 76px; display: block; filter: drop-shadow(0 8px 14px rgba(120,140,90,.28)); }
-  .matcha-tip { display: flex; align-items: center; gap: 3px; }
+  .matcha-tip { display: flex; align-items: center; gap: 3px; transition: opacity .35s ease, transform .35s ease; }
+  .matcha.grabbed .matcha-tip { opacity: 0; transform: translateX(-8px); }
+  .matcha .paws { display: none; position: absolute; inset: 0; pointer-events: none; }
+  .matcha.grabbed .paws { display: block; }
+  .matcha .paws i {
+    position: absolute;
+    width: 26px;
+    height: 20px;
+    border-radius: 50%;
+    background: #d9a878;
+    box-shadow: inset 0 -2px 0 rgba(177,124,80,.45), 0 1px 2px rgba(120,80,50,.18);
+    border: 1.6px solid #b17c50;
+  }
+  .matcha .paws i:first-child { left: 2px; top: 46px; transform: rotate(-18deg); }
+  .matcha .paws i:last-child { left: 34px; top: 46px; transform: rotate(18deg); }
+
+  .coffee {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 6;
+    padding: 12px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    transform: translate(-50%, -50%);
+    transition: left .4s cubic-bezier(.3,1.5,.5,1), top .4s cubic-bezier(.3,1.5,.5,1), opacity .4s ease;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: manipulation;
+  }
+  .coffee.in { opacity: 1; pointer-events: auto; }
+  .coffee svg { width: 56px; height: 66px; display: block; filter: drop-shadow(0 8px 14px rgba(120,90,70,.26)); transform-origin: 50% 80%; }
+  .coffee.wiggle svg { animation: coffeeWiggle .42s ease; }
+  @keyframes coffeeWiggle {
+    0% { transform: rotate(0) }
+    28% { transform: rotate(-11deg) }
+    62% { transform: rotate(8deg) }
+    100% { transform: rotate(0) }
+  }
   .matcha-arrow { color: #a8bd86; font-size: 1.05rem; line-height: 1; }
   .matcha-text {
     font-size: clamp(.86rem, 3.7vw, 1rem);
@@ -1016,7 +1056,19 @@
     <ellipse cx="45" cy="41" rx="15" ry="3.6" fill="#e4f0c6" opacity=".85"/>
     <path d="M27 30 v50" stroke="#ffffff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
   </svg>
+  <span class="paws" aria-hidden="true"><i></i><i></i></span>
   <span class="matcha-tip"><span class="matcha-arrow" aria-hidden="true">&#8592;</span><span class="matcha-text" dir="rtl" lang="ar">&#1575;&#1605;&#1587;&#1603;&#1610; &#1575;&#1604;&#1605;&#1575;&#1578;&#1588;&#1575;</span></span>
+</button>
+
+<button class="coffee" id="coffee" type="button" aria-label="a coffee">
+  <svg viewBox="0 0 90 110" aria-hidden="true">
+    <path d="M14 22 h62 v50 a26 26 0 0 1 -26 26 h-10 a26 26 0 0 1 -26 -26 z" fill="#fdf6ee" stroke="#cbb39c" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M76 34 h6 a11 11 0 0 1 0 22 h-6" fill="none" stroke="#cbb39c" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="45" cy="22" rx="31" ry="7" fill="#f3e7d8" stroke="#cbb39c" stroke-width="2"/>
+    <ellipse cx="45" cy="23" rx="24" ry="5" fill="#6f4527"/>
+    <path d="M30 12 q6 -8 0 -14" fill="none" stroke="#d9c3ac" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <path d="M48 10 q6 -8 0 -14" fill="none" stroke="#d9c3ac" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </svg>
 </button>
 
 <div class="card" id="card" aria-hidden="true">
@@ -1080,6 +1132,7 @@
   var tgNum = document.getElementById('tgNum');
   var matcha = document.getElementById('matcha');
   var bearRoses = document.getElementById('bearRoses');
+  var coffee = document.getElementById('coffee');
   var matchaGrabbed = false;
   var matchaDrag = null;
   var together = document.getElementById('together');
@@ -1335,6 +1388,8 @@
     matchaGrabbed = true;
     matchaDrag = null;
     matcha.classList.remove('held');
+    matcha.classList.add('grabbed');
+    coffee.classList.remove('in');
     matcha.style.transition = 'transform .8s cubic-bezier(.2,.9,.3,1), opacity .5s ease .9s';
     matcha.style.transform = '';
     var m = matcha.getBoundingClientRect();
@@ -1374,6 +1429,22 @@
   matcha.addEventListener('pointerup', endMatchaDrag);
   matcha.addEventListener('pointercancel', endMatchaDrag);
   matcha.addEventListener('click', function () { grabMatcha(); });
+
+  // the coffee never lets itself be caught
+  function dodgeCoffee() {
+    if (!coffee.classList.contains('in')) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    var padX = 60, topY = h * 0.22, botY = h * 0.86;
+    var x = padX + Math.random() * (w - padX * 2);
+    var y = topY + Math.random() * (botY - topY);
+    coffee.style.left = Math.round(x) + 'px';
+    coffee.style.top = Math.round(y) + 'px';
+    coffee.classList.remove('wiggle');
+    void coffee.offsetWidth;
+    coffee.classList.add('wiggle');
+  }
+  coffee.addEventListener('pointerdown', function (e) { e.preventDefault(); dodgeCoffee(); });
+  coffee.addEventListener('click', function (e) { e.preventDefault(); dodgeCoffee(); });
 
   // ---- the note at the side, and the verses ----
   var note = document.getElementById('note');
@@ -1481,7 +1552,12 @@
       if (stage.classList.contains('revealed')) note.classList.add('show');
     }, 5150);
     later(function () {
-      if (stage.classList.contains('revealed') && !matchaGrabbed) matcha.classList.add('in');
+      if (stage.classList.contains('revealed') && !matchaGrabbed) {
+        matcha.classList.add('in');
+        coffee.classList.add('in');
+        coffee.style.left = Math.round(window.innerWidth * 0.42) + 'px';
+        coffee.style.top = Math.round(window.innerHeight * 0.63) + 'px';
+      }
     }, 6600);
     later(function () {
       if (stage.classList.contains('revealed')) endrow.classList.add('show');
@@ -1535,7 +1611,8 @@
     kiss.setAttribute('aria-hidden', 'true');
     endrow.classList.remove('show');
     together.classList.remove('show');
-    matcha.classList.remove('in', 'gone', 'held');
+    matcha.classList.remove('in', 'gone', 'held', 'grabbed');
+    coffee.classList.remove('in', 'wiggle');
     matcha.style.transition = '';
     matcha.style.transform = '';
     matchaGrabbed = false;
