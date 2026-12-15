@@ -1760,10 +1760,22 @@
     var pick = null;
     if (!shouldMove) {
       var m = matcha.getBoundingClientRect();
+      var bearBox = bearRoses.getBoundingClientRect();
+      var soft = bearBox.width ? [bearBox] : [];
+      var cands = [];
       if (m.width) {
-        var ax = Math.min(maxX, Math.max(minX, m.right + bw / 2 + 4));
-        var ay = Math.min(maxY, Math.max(minY, m.top + m.height * 0.5));
-        if (coffeeClear(ax, ay, bw, bh, rects, 8)) pick = { x: ax, y: ay };
+        var cy = m.top + m.height * 0.5;
+        cands.push([m.right + bw / 2 + 4, cy]);
+        cands.push([m.left + bw / 2 + 8, m.top - bh / 2 - 12]);
+        cands.push([m.right + bw / 2 + 4, m.bottom + bh / 2 + 10]);
+        cands.push([m.left + bw / 2 + 8, m.bottom + bh / 2 + 14]);
+      }
+      for (var ci = 0; ci < cands.length && pick === null; ci++) {
+        var cx2 = Math.min(maxX, Math.max(minX, cands[ci][0]));
+        var cy2 = Math.min(maxY, Math.max(minY, cands[ci][1]));
+        if (!coffeeClear(cx2, cy2, bw, bh, rects, 8)) continue;
+        if (soft.length && !coffeeClear(cx2, cy2, bw, bh, soft, 4)) continue;
+        pick = { x: cx2, y: cy2 };
       }
     }
     for (var i = 0; pick === null && i < 220; i++) {
