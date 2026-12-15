@@ -394,11 +394,14 @@
   }
   .tg-date {
     margin-top: .18em;
-    font-size: clamp(.82rem, 3.5vw, .98rem);
+    font-size: clamp(.8rem, 3.6vw, .98rem);
     font-weight: 600;
     letter-spacing: .04em;
-    color: #b98f92;
-    opacity: .9;
+    color: #a87c80;
+    opacity: 1;
+    text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    position: relative;
+    z-index: 3;
   }
   .tg-unit {
     font-size: clamp(.95rem, 4vw, 1.15rem);
@@ -471,6 +474,197 @@
     62% { transform: rotate(8deg) }
     100% { transform: rotate(0) }
   }
+  /* ---------- the little story after the matcha ---------- */
+  .bears.duo { transform: scale(.86); }
+  .bear-two {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    transform: translateX(150%) rotate(3deg) scale(.96);
+  }
+  #bearTwo.in { animation: bearTwoIn .95s cubic-bezier(.2,1.05,.35,1) forwards; }
+  @keyframes bearTwoIn {
+    0%   { opacity: 0; transform: translateX(150%) rotate(3deg) scale(.96); }
+    100% { opacity: 1; transform: translateX(44%) rotate(-4deg) scale(.96); }
+  }
+  #bearTwo.in.hug { animation: bearHugRight .9s cubic-bezier(.2,1,.35,1) forwards; transform-origin: 50% 88%; }
+  @keyframes bearHugRight {
+    0%   { opacity: 1; transform: translateX(44%) rotate(-4deg) scale(.96); }
+    100% { opacity: 1; transform: translateX(40%) rotate(-9deg) scale(.97); }
+  }
+  #bearRoses.in.hug { animation: bearHugLeft .9s cubic-bezier(.2,1,.35,1) forwards; transform-origin: 50% 88%; }
+  @keyframes bearHugLeft {
+    0%   { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+    100% { opacity: 1; transform: translateX(-9%) scale(1) rotate(8deg); }
+  }
+  #bearRoses.hug svg, #bearTwo.hug svg { animation: hugSqueeze 2.8s ease-in-out .9s infinite; transform-origin: 50% 92%; }
+  @keyframes hugSqueeze {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.012, .992); }
+  }
+
+  .tap-paw {
+    position: absolute;
+    left: 50%;
+    top: 13%;
+    width: 46px;
+    height: 33px;
+    margin-left: -23px;
+    border-radius: 50%;
+    background: #d9a878;
+    border: 2.4px solid #a97446;
+    box-shadow: inset 0 -4px 0 rgba(160,110,70,.4), 0 7px 13px rgba(110,72,44,.3);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transform-origin: 50% 100%;
+  }
+  .tap-paw.tap { animation: tapDown 1.6s cubic-bezier(.3,.9,.4,1) forwards; }
+  @keyframes tapDown {
+    0%   { opacity: 0; transform: translate(26px, -74px) rotate(-18deg) scale(.8); }
+    22%  { opacity: 1; transform: translate(0, 0) rotate(5deg) scale(1); }
+    34%  { opacity: 1; transform: translate(0, 7px) rotate(2deg) scale(1.03, .93); }
+    56%  { opacity: 1; transform: translate(0, 0) rotate(5deg) scale(1); }
+    100% { opacity: 0; transform: translate(24px, -68px) rotate(-16deg) scale(.85); }
+  }
+
+  .bub {
+    position: absolute;
+    z-index: 5;
+    padding: .26em .68em .32em;
+    border-radius: 14px;
+    background: #fff;
+    color: #c25670;
+    font-weight: 600;
+    font-size: clamp(.95rem, 4.4vw, 1.2rem);
+    line-height: 1.16;
+    white-space: nowrap;
+    box-shadow: 0 7px 16px rgba(190,126,110,.22);
+    opacity: 0;
+    transform: translateY(7px) scale(.9);
+    transition: opacity .34s ease, transform .34s cubic-bezier(.2,1.2,.4,1);
+    pointer-events: none;
+  }
+  .bub.show { opacity: 1; transform: translateY(0) scale(1); }
+  .bub::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    bottom: -4px;
+    width: 11px;
+    height: 11px;
+    background: #fff;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  #bubMore { left: 56%; top: 0; }
+  #bubStop { left: 70%; top: -2%; }
+  .bub.right::after { left: auto; right: 16px; }
+
+  .pocket-paw {
+    position: absolute;
+    left: 63%;
+    top: 62%;
+    width: 32px;
+    height: 25px;
+    margin-left: -16px;
+    border-radius: 50%;
+    background: #d9a878;
+    border: 2.2px solid #a97446;
+    box-shadow: inset 0 -3px 0 rgba(160,110,70,.4), 0 5px 10px rgba(110,72,44,.26);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .pocket-paw.dip { animation: pawDip 1.7s ease forwards; }
+  @keyframes pawDip {
+    0%   { opacity: 0; transform: translate(14px, -14px) rotate(-12deg); }
+    26%  { opacity: 1; transform: translate(0, 10px) rotate(0deg); }
+    52%  { opacity: 1; transform: translate(0, 12px) rotate(0deg); }
+    76%  { opacity: 1; transform: translate(2px, -8px) rotate(-6deg); }
+    100% { opacity: 0; transform: translate(8px, -22px) rotate(-10deg); }
+  }
+
+  .pocket-rose {
+    position: absolute;
+    left: 64%;
+    top: 58%;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    margin-top: -24px;
+    opacity: 0;
+    transform: scale(.3);
+    transform-origin: 50% 92%;
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 7px rgba(150,90,100,.28));
+  }
+  .pocket-rose svg { width: 100%; height: 100%; display: block; }
+  .pocket-rose.grow { animation: roseOut 1.15s cubic-bezier(.2,1.1,.4,1) forwards; }
+  @keyframes roseOut {
+    0%   { opacity: 0; transform: translateY(22px) scale(.3) rotate(-12deg); }
+    45%  { opacity: 1; transform: translateY(-6px) scale(1.07) rotate(5deg); }
+    100% { opacity: 1; transform: translateY(-18px) scale(1) rotate(0deg); }
+  }
+  .pocket-rose.offer { animation: roseOffer 1.1s cubic-bezier(.3,1,.4,1) forwards; }
+  @keyframes roseOffer {
+    0%   { opacity: 1; transform: translateY(-18px) scale(1) rotate(0deg); }
+    100% { opacity: 1; transform: translate(-62px, 4px) scale(1.04) rotate(-17deg); }
+  }
+
+  .hug-hearts { position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0; transition: opacity .4s ease; }
+  .hug-hearts.show { opacity: 1; }
+  .hug-hearts i {
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    width: 13px;
+    height: 13px;
+    background: #f394a8;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    opacity: 0;
+  }
+  .hug-hearts.show i { animation: hugHeart 2.9s ease-out infinite; }
+  .hug-hearts.show i:nth-child(2) { left: 39%; animation-delay: .6s; }
+  .hug-hearts.show i:nth-child(3) { left: 61%; animation-delay: 1.2s; }
+  @keyframes hugHeart {
+    0%   { opacity: 0; transform: translateY(8px) rotate(-45deg) scale(.7); }
+    22%  { opacity: .95; }
+    100% { opacity: 0; transform: translateY(-74px) rotate(-45deg) scale(1.15); }
+  }
+
+  .cup-extra {
+    position: fixed;
+    z-index: 7;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-30deg) scale(.66);
+  }
+  .cup-extra svg { width: 62px; height: 76px; display: block; filter: drop-shadow(0 6px 10px rgba(120,140,90,.26)); }
+  .cup-extra .paws { position: absolute; inset: 0; pointer-events: none; }
+  .cup-extra .paws i {
+    position: absolute;
+    width: 26px;
+    height: 20px;
+    border-radius: 50%;
+    background: #d9a878;
+    box-shadow: inset 0 -2px 0 rgba(177,124,80,.45), 0 1px 2px rgba(120,80,50,.18);
+    border: 1.6px solid #b17c50;
+  }
+  .cup-extra .paws i:first-child { left: 2px; top: 46px; transform: rotate(-18deg); }
+  .cup-extra .paws i:last-child { left: 34px; top: 46px; transform: rotate(18deg); }
+  .cup-extra.in { animation: cupIn .7s cubic-bezier(.2,1.05,.4,1) forwards; }
+  @keyframes cupIn {
+    0%   { opacity: 0; transform: translate(calc(-50% + var(--sx, 90px)), -50%) rotate(-6deg) scale(.5); }
+    55%  { opacity: 1; }
+    100% { opacity: 1; transform: translate(-50%, -50%) rotate(-30deg) scale(.66); }
+  }
+  .cup-extra.out { opacity: 0; transform: translate(-50%, -84%) rotate(-26deg) scale(.6); transition: opacity .5s ease, transform .5s ease; }
+
   .matcha-arrow { color: #a8bd86; font-size: 1.05rem; line-height: 1; }
   .matcha-text {
     font-size: clamp(.86rem, 3.7vw, 1rem);
@@ -987,6 +1181,22 @@
           </g></g>
         </svg>
       </div>
+      <div class="bear bear-two" id="bearTwo" aria-hidden="true"></div>
+      <div class="tap-paw" id="tapPaw" aria-hidden="true"></div>
+      <div class="hug-hearts" id="hugHearts" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="bub" id="bubMore">I need more</div>
+      <div class="bub right" id="bubStop">stop</div>
+      <div class="pocket-paw" id="pocketPaw" aria-hidden="true"></div>
+      <div class="pocket-rose" id="pocketRose" aria-hidden="true">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M30 34 v20" stroke="#7fa374" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M30 46 q-11 -2 -14 -10 q11 -1 14 10 z" fill="#a9c69b" stroke="#7fa374" stroke-width="1.4"/>
+          <path d="M30 40 q11 -3 13 -11 q-11 0 -13 11 z" fill="#b7d0a6" stroke="#7fa374" stroke-width="1.4"/>
+          <circle cx="30" cy="24" r="15" fill="#e88098" stroke="#b8475f" stroke-width="2"/>
+          <path d="M30 24 m-8 0 a8 8 0 1 1 8 8 a5.5 5.5 0 1 1 -5.5 -5.5" fill="none" stroke="#b8475f" stroke-width="2"/>
+          <circle cx="25" cy="18" r="2.2" fill="#fbdde3"/>
+        </svg>
+      </div>
     </div>
 
     <div class="from" id="from" aria-hidden="true"></div>
@@ -1071,6 +1281,9 @@
   </svg>
 </button>
 
+<div class="cup-extra" id="cupTwo" style="--sx:96px" aria-hidden="true"><span class="paws" aria-hidden="true"><i></i><i></i></span></div>
+<div class="cup-extra" id="cupThree" style="--sx:-96px" aria-hidden="true"><span class="paws" aria-hidden="true"><i></i><i></i></span></div>
+
 <div class="card" id="card" aria-hidden="true">
   <div class="card-inner" role="dialog" aria-modal="true" aria-label="the card">
     <button class="card-x" id="cardX" type="button" aria-label="close">&times;</button>
@@ -1134,6 +1347,41 @@
   var bearRoses = document.getElementById('bearRoses');
   var coffee = document.getElementById('coffee');
   var matchaGrabbed = false;
+
+  // the little story: a second bear, two more cups, a tap and a hug
+  var bearsWrap = document.querySelector('.bears');
+  var bearTwo = document.getElementById('bearTwo');
+  var tapPaw = document.getElementById('tapPaw');
+  var hugHearts = document.getElementById('hugHearts');
+  var bubMore = document.getElementById('bubMore');
+  var bubStop = document.getElementById('bubStop');
+  var cupTwo = document.getElementById('cupTwo');
+  var cupThree = document.getElementById('cupThree');
+  var pocketPaw = document.getElementById('pocketPaw');
+  var pocketRose = document.getElementById('pocketRose');
+  (function buildStoryBears() {
+    var src = bearRoses ? bearRoses.querySelector('svg') : null;
+    if (src && bearTwo && !bearTwo.querySelector('svg')) {
+      var clone = src.cloneNode(true);
+      var rosesGrp = clone.querySelector('.roses');
+      if (rosesGrp && rosesGrp.parentNode) rosesGrp.parentNode.removeChild(rosesGrp);
+      bearTwo.appendChild(clone);
+    }
+    var cupSvg = matcha ? matcha.querySelector('svg') : null;
+    if (cupSvg) {
+      [cupTwo, cupThree].forEach(function (el) {
+        if (el && !el.querySelector('svg')) el.insertBefore(cupSvg.cloneNode(true), el.firstChild);
+      });
+    }
+  })();
+
+  function cupToMouth(el) {
+    if (!el || !bearRoses) return;
+    var b = bearRoses.getBoundingClientRect();
+    if (!b.width) return;
+    el.style.left = Math.round(b.left + b.width * 0.5) + 'px';
+    el.style.top = Math.round(b.top + b.height * 0.445) + 'px';
+  }
   var matchaDrag = null;
   var together = document.getElementById('together');
 
@@ -1389,7 +1637,7 @@
     matchaDrag = null;
     matcha.classList.remove('held');
     matcha.classList.add('grabbed');
-    coffee.classList.remove('in');
+    // the coffee stays for the whole page: it only ever dodges
     matcha.style.transition = 'transform .8s cubic-bezier(.2,.9,.3,1), opacity .5s ease .9s';
     matcha.style.transform = '';
     var m = matcha.getBoundingClientRect();
@@ -1406,6 +1654,42 @@
     window.setTimeout(function () { bearRoses.classList.add('sip'); }, 700);
     window.setTimeout(function () { matcha.classList.add('gone'); }, 2100);
     window.setTimeout(function () { bearRoses.classList.remove('sip'); }, 2900);
+
+    // the story: I need more, two more cups, a tap on the head, a hug
+    later(function () { if (bubMore) bubMore.classList.add('show'); }, 2700);
+    later(function () { if (bubMore) bubMore.classList.remove('show'); }, 4400);
+    later(function () {
+      cupToMouth(cupTwo);
+      if (cupTwo) cupTwo.classList.add('in');
+      bearRoses.classList.add('sip');
+    }, 4600);
+    later(function () { bearRoses.classList.remove('sip'); }, 6300);
+    later(function () { if (cupTwo) { cupTwo.classList.remove('in'); cupTwo.classList.add('out'); } }, 6400);
+    later(function () {
+      cupToMouth(cupThree);
+      if (cupThree) cupThree.classList.add('in');
+      bearRoses.classList.add('sip');
+    }, 6800);
+    later(function () { bearRoses.classList.remove('sip'); }, 8600);
+    later(function () {
+      if (bearsWrap) bearsWrap.classList.add('duo');
+      if (bearTwo) bearTwo.classList.add('in');
+    }, 7600);
+    later(function () { if (tapPaw) tapPaw.classList.add('tap'); }, 8900);
+    later(function () { if (bubStop) bubStop.classList.add('show'); }, 9050);
+    later(function () { if (cupThree) { cupThree.classList.remove('in'); cupThree.classList.add('out'); } }, 9300);
+    later(function () {
+      if (tapPaw) tapPaw.classList.remove('tap');
+      if (bubStop) bubStop.classList.remove('show');
+    }, 10800);
+    later(function () {
+      if (bearTwo) bearTwo.classList.add('hug');
+      bearRoses.classList.add('hug');
+    }, 11100);
+    later(function () { if (hugHearts) hugHearts.classList.add('show'); }, 12000);
+    later(function () { if (pocketPaw) pocketPaw.classList.add('dip'); }, 12400);
+    later(function () { if (pocketRose) pocketRose.classList.add('grow'); }, 13400);
+    later(function () { if (pocketRose) pocketRose.classList.add('offer'); }, 14600);
   }
 
   matcha.addEventListener('pointerdown', function (e) {
@@ -1430,19 +1714,75 @@
   matcha.addEventListener('pointercancel', endMatchaDrag);
   matcha.addEventListener('click', function () { grabMatcha(); });
 
-  // the coffee never lets itself be caught
-  function dodgeCoffee() {
+  // the coffee never lets itself be caught, and never sits on the words
+  function keepClearRects() {
+    var out = [];
+    ['#message', '#together', '#from', '#kiss', '#note', '#song', '.footer', '#bearIdle', '#parchment'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.08) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return;
+      out.push(r);
+    });
+    return out;
+  }
+  function coffeeClear(x, y, bw, bh, rects, margin) {
+    var l = x - bw / 2 - margin, r = x + bw / 2 + margin;
+    var t = y - bh / 2 - margin, b = y + bh / 2 + margin;
+    for (var i = 0; i < rects.length; i++) {
+      var q = rects[i];
+      if (l < q.right && r > q.left && t < q.bottom && b > q.top) return false;
+    }
+    return true;
+  }
+  function placeCoffee(shouldMove) {
     if (!coffee.classList.contains('in')) return;
     var w = window.innerWidth, h = window.innerHeight;
-    var padX = 60, topY = h * 0.22, botY = h * 0.86;
-    var x = padX + Math.random() * (w - padX * 2);
-    var y = topY + Math.random() * (botY - topY);
-    coffee.style.left = Math.round(x) + 'px';
-    coffee.style.top = Math.round(y) + 'px';
-    coffee.classList.remove('wiggle');
-    void coffee.offsetWidth;
-    coffee.classList.add('wiggle');
+    var bw = coffee.offsetWidth || 80, bh = coffee.offsetHeight || 90;
+    var minX = bw / 2 + 6, maxX = w - bw / 2 - 6;
+    var minY = bh / 2 + 10, maxY = h - bh / 2 - 10;
+    if (maxX < minX) { minX = maxX = w / 2; }
+    if (maxY < minY) { minY = maxY = h / 2; }
+    var rects = keepClearRects();
+    var curX = parseFloat(coffee.style.left) || w / 2;
+    var curY = parseFloat(coffee.style.top) || h / 2;
+    var far = Math.min(w, h) * (shouldMove ? 0.24 : 0);
+    var pick = null;
+    if (!shouldMove) {
+      var m = matcha.getBoundingClientRect();
+      if (m.width) {
+        var ax = Math.min(maxX, Math.max(minX, m.right + bw / 2 + 4));
+        var ay = Math.min(maxY, Math.max(minY, m.top + m.height * 0.5));
+        if (coffeeClear(ax, ay, bw, bh, rects, 8)) pick = { x: ax, y: ay };
+      }
+    }
+    for (var i = 0; pick === null && i < 220; i++) {
+      var x = minX + Math.random() * (maxX - minX);
+      var y = minY + Math.random() * (maxY - minY);
+      if (!coffeeClear(x, y, bw, bh, rects, 12)) continue;
+      if (shouldMove && Math.abs(x - curX) + Math.abs(y - curY) < far) continue;
+      pick = { x: x, y: y };
+      break;
+    }
+    if (!pick) {
+      for (var k = 0; k < 400; k++) {
+        var x2 = minX + Math.random() * (maxX - minX);
+        var y2 = minY + Math.random() * (maxY - minY);
+        if (coffeeClear(x2, y2, bw, bh, rects, 4)) { pick = { x: x2, y: y2 }; break; }
+      }
+    }
+    if (!pick) pick = { x: curX, y: Math.min(maxY, curY + bh) };
+    coffee.style.left = Math.round(pick.x) + 'px';
+    coffee.style.top = Math.round(pick.y) + 'px';
+    if (shouldMove) {
+      coffee.classList.remove('wiggle');
+      void coffee.offsetWidth;
+      coffee.classList.add('wiggle');
+    }
   }
+  function dodgeCoffee() { placeCoffee(true); }
   coffee.addEventListener('pointerdown', function (e) { e.preventDefault(); dodgeCoffee(); });
   coffee.addEventListener('click', function (e) { e.preventDefault(); dodgeCoffee(); });
 
@@ -1555,8 +1895,7 @@
       if (stage.classList.contains('revealed') && !matchaGrabbed) {
         matcha.classList.add('in');
         coffee.classList.add('in');
-        coffee.style.left = Math.round(window.innerWidth * 0.42) + 'px';
-        coffee.style.top = Math.round(window.innerHeight * 0.63) + 'px';
+        later(function () { placeCoffee(false); }, 820);
       }
     }, 6600);
     later(function () {
@@ -1617,7 +1956,17 @@
     matcha.style.transform = '';
     matchaGrabbed = false;
     matchaDrag = null;
-    bearRoses.classList.remove('tossed', 'sip');
+    bearRoses.classList.remove('tossed', 'sip', 'hug');
+    bearRoses.style.transform = '';
+    if (bearTwo) { bearTwo.classList.remove('in', 'hug'); bearTwo.style.transform = ''; }
+    if (bearsWrap) bearsWrap.classList.remove('duo');
+    if (tapPaw) tapPaw.classList.remove('tap');
+    if (hugHearts) hugHearts.classList.remove('show');
+    if (pocketPaw) pocketPaw.classList.remove('dip');
+    if (pocketRose) pocketRose.classList.remove('grow', 'offer');
+    if (bubMore) bubMore.classList.remove('show');
+    if (bubStop) bubStop.classList.remove('show');
+    [cupTwo, cupThree].forEach(function (el) { if (el) el.classList.remove('in', 'out'); });
     note.classList.remove('show');
     closeCard();
     closeParchment();
