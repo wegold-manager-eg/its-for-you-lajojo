@@ -1811,6 +1811,15 @@
     if (maxX < minX) { minX = maxX = w / 2; }
     if (maxY < minY) { minY = maxY = h / 2; }
     var rects = keepClearRects();
+    // his face is not a place to sit: keep the cup off the bear's head
+    var avoid = [];
+    var bb = bearRoses ? bearRoses.getBoundingClientRect() : null;
+    if (bb && bb.width) {
+      avoid.push({
+        left: bb.left + bb.width * 0.10, top: bb.top + bb.height * 0.01,
+        right: bb.right - bb.width * 0.10, bottom: bb.top + bb.height * 0.47
+      });
+    }
     var curX = parseFloat(coffee.style.left) || w / 2;
     var curY = parseFloat(coffee.style.top) || h / 2;
     var far = Math.min(w, h) * (shouldMove ? 0.24 : 0);
@@ -1831,6 +1840,7 @@
         var cx2 = Math.min(maxX, Math.max(minX, cands[ci][0]));
         var cy2 = Math.min(maxY, Math.max(minY, cands[ci][1]));
         if (!coffeeClear(cx2, cy2, bw, bh, rects, 8)) continue;
+        if (avoid.length && !coffeeClear(cx2, cy2, bw, bh, avoid, 0)) continue;
         if (soft.length && !coffeeClear(cx2, cy2, bw, bh, soft, 4)) continue;
         pick = { x: cx2, y: cy2 };
       }
@@ -1839,6 +1849,7 @@
       var x = minX + Math.random() * (maxX - minX);
       var y = minY + Math.random() * (maxY - minY);
       if (!coffeeClear(x, y, bw, bh, rects, 12)) continue;
+      if (avoid.length && !coffeeClear(x, y, bw, bh, avoid, 2)) continue;
       if (shouldMove && Math.abs(x - curX) + Math.abs(y - curY) < far) continue;
       pick = { x: x, y: y };
       break;
@@ -1847,6 +1858,7 @@
       for (var k = 0; k < 400; k++) {
         var x2 = minX + Math.random() * (maxX - minX);
         var y2 = minY + Math.random() * (maxY - minY);
+        if (avoid.length && !coffeeClear(x2, y2, bw, bh, avoid, 0)) continue;
         if (coffeeClear(x2, y2, bw, bh, rects, 4)) { pick = { x: x2, y: y2 }; break; }
       }
     }
