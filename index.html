@@ -85,7 +85,7 @@
     letter-spacing: .01em;
     color: #c25670;
     text-align: center;
-    min-height: 2.3em;
+    min-height: 1.2em;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -117,7 +117,7 @@
   /* bears */
   .bears {
     position: relative;
-    width: min(84vw, 352px);
+    width: min(78vw, 320px);
     aspect-ratio: 300 / 340;
   }
   .bear {
@@ -178,7 +178,7 @@
   .footer {
     position: relative;
     width: 100%;
-    min-height: 4.6rem;
+    min-height: 4rem;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -311,7 +311,7 @@
 
   /* ---------- the kiss ---------- */
   .kiss {
-    height: 3.5rem;
+    height: 3rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -330,7 +330,7 @@
 
   /* ---------- the song ---------- */
   .song {
-    width: min(70vw, 262px);
+    width: min(64vw, 240px);
     margin-top: clamp(4px, 1.2vh, 14px);
     opacity: 0;
     transform: translateY(10px);
@@ -771,7 +771,6 @@
         (location.origin ? '&origin=' + encodeURIComponent(location.origin) : '');
       iframe.addEventListener('error', function () { hideSong(); });
       songFrame.appendChild(iframe);
-      song.classList.add('show');
     } catch (e) {
       hideSong();
     }
@@ -847,6 +846,9 @@
     }
 
     mountSong();
+    later(function () {
+      if (stage.classList.contains('revealed')) song.classList.add('show');
+    }, 3800);
     later(function () {
       if (!stage.classList.contains('revealed')) return;
       forever.classList.add('show');
