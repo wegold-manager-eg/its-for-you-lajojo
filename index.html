@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>its for you lajojo</title>
+<meta name="theme-color" content="#fff1f4">
+<meta name="description" content="a little bear came by with roses for you">
+<meta property="og:title" content="its for you lajojo">
+<meta property="og:description" content="a little bear came by with roses for you">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wegold-manager-eg.github.io/its-for-you-lajojo/og.png">
+<meta property="og:url" content="https://wegold-manager-eg.github.io/its-for-you-lajojo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+    background: #fff1f4;
+    color: #6b4a3a;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #fff6f0 0%, rgba(255,246,240,0) 60%),
+      linear-gradient(168deg, #fff0f4 0%, #fdeee7 46%, #f6ecf8 100%);
+    padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  }
+
+  /* soft drifting colour blobs */
+  .blob { position: absolute; border-radius: 50%; filter: blur(46px); opacity: .55; pointer-events: none; }
+  .blob-1 { width: 58vw; height: 58vw; max-width: 340px; max-height: 340px; left: -12vw; top: 4vh; background: #ffd9e3; animation: drift 19s ease-in-out infinite; }
+  .blob-2 { width: 52vw; height: 52vw; max-width: 320px; max-height: 320px; right: -14vw; bottom: 6vh; background: #ffe6cf; animation: drift 23s ease-in-out infinite reverse; }
+  .blob-3 { width: 44vw; height: 44vw; max-width: 260px; max-height: 260px; right: 8vw; top: 6vh; background: #e8dcf7; animation: drift 27s ease-in-out infinite; }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0,0,0) scale(1); }
+    50%      { transform: translate3d(3vw, -3vh, 0) scale(1.08); }
+  }
+
+  /* little floating hearts in the background */
+  .hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hearts i {
+    position: absolute; bottom: -40px; display: block; opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  .hearts i svg { display: block; width: 100%; height: 100%; }
+  @keyframes floatUp {
+    0%   { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: 0; }
+    12%  { opacity: .75; }
+    80%  { opacity: .5; }
+    100% { transform: translate3d(var(--dx, 14px), -112vh, 0) rotate(12deg); opacity: 0; }
+  }
+
+  .scene {
+    position: relative;
+    z-index: 2;
+    width: min(94vw, 430px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* message */
+  .message {
+    font-weight: 700;
+    font-size: clamp(2.05rem, 10.4vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: .01em;
+    color: #c25670;
+    text-align: center;
+    min-height: 2.3em;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 4px;
+    margin-bottom: clamp(2px, 1vh, 10px);
+    opacity: 0;
+    transition: opacity .3s ease;
+    text-shadow: 0 2px 0 rgba(255,255,255,.65);
+  }
+  .message.show { opacity: 1; }
+  .message span {
+    display: inline-block;
+    white-space: pre;
+    opacity: 0;
+    transform: translateY(14px) rotate(-4deg);
+  }
+  .message.show span {
+    animation: letterIn .62s cubic-bezier(.22,1.2,.4,1) forwards;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  @keyframes letterIn {
+    0%   { opacity: 0; transform: translateY(16px) rotate(-7deg) scale(.94); }
+    60%  { opacity: 1; transform: translateY(-3px) rotate(1.5deg) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+  }
+  .message.instant span { opacity: 1; transform: none; animation: none; }
+
+  /* bears */
+  .bears {
+    position: relative;
+    width: min(84vw, 352px);
+    aspect-ratio: 300 / 340;
+  }
+  .bear {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transition: opacity .34s ease, transform .34s ease;
+  }
+  .bear svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  #bearIdle {
+    cursor: pointer;
+    touch-action: manipulation;
+    transform-origin: 50% 92%;
+    animation: bob 4.2s ease-in-out infinite;
+    outline: none;
+  }
+  #bearIdle svg { filter: drop-shadow(0 14px 22px rgba(190,126,110,.22)); }
+  #bearIdle:active { transform: scale(.965); }
+  #bearIdle.gone {
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+    transform: translateY(-10px) scale(.9);
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-.6deg); }
+    50%      { transform: translateY(-8px) rotate(.6deg); }
+  }
+  .ear-twitch { transform-origin: 88px 96px; animation: twitch 5.6s ease-in-out infinite; }
+  @keyframes twitch {
+    0%, 86%, 100% { transform: rotate(0); }
+    90% { transform: rotate(-9deg); }
+    94% { transform: rotate(5deg); }
+  }
+
+  #bearRoses {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(64px) scale(.84);
+  }
+  #bearRoses svg { filter: drop-shadow(0 16px 26px rgba(190,126,110,.24)); }
+  #bearRoses.in {
+    animation: bearIn 1.05s cubic-bezier(.2,1.1,.35,1) forwards;
+  }
+  #bearRoses.in .roses { animation: bouquetGrow .9s cubic-bezier(.2,1.2,.4,1) .18s backwards; transform-origin: 150px 250px; }
+  @keyframes bearIn {
+    0%   { opacity: 0; transform: translateY(70px) scale(.82) rotate(-4deg); }
+    55%  { opacity: 1; transform: translateY(-12px) scale(1.04) rotate(1.5deg); }
+    78%  { transform: translateY(3px) scale(.99) rotate(-.6deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  }
+  @keyframes bouquetGrow {
+    0%   { transform: scale(.2) rotate(-16deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .footer {
+    position: relative;
+    width: 100%;
+    min-height: 4.6rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: clamp(2px, 1vh, 12px);
+  }
+
+  /* tap hint */
+  .hint {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-top: clamp(2px, 1vh, 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .5s ease .35s, transform .5s ease .35s;
+    pointer-events: none;
+  }
+  .hint.show { opacity: .92; transform: none; }
+  .hint span {
+    font-size: clamp(1.25rem, 5.6vw, 1.6rem);
+    font-weight: 600;
+    color: #b57d7f;
+    letter-spacing: .04em;
+  }
+  .hint .arrow { animation: nudge 1.8s ease-in-out infinite; color: #cf9c9c; }
+  @keyframes nudge {
+    0%, 100% { transform: translateY(0); opacity: .6; }
+    50%      { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* replay */
+  .again {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    transform: translate(-50%, 8px);
+    font-family: inherit;
+    font-size: clamp(1.05rem, 4.6vw, 1.25rem);
+    font-weight: 600;
+    color: #b57d7f;
+    background: rgba(255,255,255,.55);
+    border: 1.5px solid rgba(197,140,142,.35);
+    border-radius: 999px;
+    padding: .28em .95em .34em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s ease, transform .5s ease;
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
+  .again.show { opacity: .95; transform: translate(-50%, 0); pointer-events: auto; }
+  .again:active { transform: translate(-50%, 1px) scale(.97); }
+
+  /* petals */
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+  .petal {
+    position: absolute;
+    top: -8vh;
+    border-radius: 62% 38% 55% 45% / 60% 55% 45% 40%;
+    opacity: 0;
+    animation: petalFall var(--dur, 5.4s) cubic-bezier(.3,.1,.6,1) var(--delay, 0s) forwards;
+    will-change: transform, opacity;
+  }
+  @keyframes petalFall {
+    0%   { opacity: 0; transform: translate3d(0, -6vh, 0) rotate(0deg); }
+    8%   { opacity: .95; }
+    85%  { opacity: .85; }
+    100% { opacity: 0; transform: translate3d(var(--dx, 30px), 108vh, 0) rotate(var(--rot, 320deg)); }
+  }
+
+  .no-anim .bear, .no-anim .message, .no-anim .again, .no-anim .hint { transition: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #bearIdle, .blob, .hearts i, .hint .arrow, .ear-twitch { animation: none !important; }
+    .message span { animation-duration: .01s !important; animation-delay: 0s !important; }
+    .petal { display: none; }
+    #bearRoses.in { animation-duration: .01s; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <div class="scene">
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+    <div class="bears">
+      <!-- the bear you tap -->
+      <div class="bear" id="bearIdle" role="button" tabindex="0" aria-label="tap the bear">
+        <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="furA" cx="38%" cy="26%" r="80%">
+              <stop offset="0%" stop-color="#e6bd93"/>
+              <stop offset="62%" stop-color="#d3a273"/>
+              <stop offset="100%" stop-color="#c38f61"/>
+            </radialGradient>
+            <radialGradient id="muzA" cx="45%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#fdf3e6"/>
+              <stop offset="100%" stop-color="#f5e0c8"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="150" cy="320" rx="96" ry="15" fill="#e5b3ab" opacity=".32"/>
+
+          <g stroke="#b17c50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <!-- ears -->
+            <g class="ear-twitch">
+              <circle cx="88" cy="96" r="29" fill="url(#furA)"/>
+              <circle cx="88" cy="96" r="15" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+            </g>
+            <circle cx="212" cy="96" r="29" fill="url(#furA)"/>
+            <circle cx="212" cy="96" r="15" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+
+            <!-- arms behind body -->
+            <ellipse cx="82" cy="250" rx="25" ry="35" transform="rotate(-12 82 250)" fill="url(#furA)"/>
+            <ellipse cx="218" cy="250" rx="25" ry="35" transform="rotate(12 218 250)" fill="url(#furA)"/>
+
+            <!-- body -->
+            <ellipse cx="150" cy="252" rx="72" ry="64" fill="url(#furA)"/>
+
+            <!-- feet -->
+            <ellipse cx="108" cy="300" rx="33" ry="25" fill="url(#furA)"/>
+            <ellipse cx="192" cy="300" rx="33" ry="25" fill="url(#furA)"/>
+            <ellipse cx="108" cy="302" rx="17" ry="12" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+            <ellipse cx="192" cy="302" rx="17" ry="12" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+
+            <!-- head -->
+            <circle cx="150" cy="152" r="76" fill="url(#furA)"/>
+
+            <!-- cheeks -->
+            <ellipse cx="104" cy="176" rx="15" ry="9.5" fill="#f2a9b1" stroke="none" opacity=".6"/>
+            <ellipse cx="196" cy="176" rx="15" ry="9.5" fill="#f2a9b1" stroke="none" opacity=".6"/>
+
+            <!-- muzzle -->
+            <ellipse cx="150" cy="182" rx="41" ry="30" fill="url(#muzA)" stroke="#e2bb98" stroke-width="2"/>
+
+            <!-- nose -->
+            <path d="M137 168 q13 -10 26 0 q4 4 -3 10 q-10 8 -20 0 q-7 -6 -3 -10 z" fill="#8b5b40" stroke="#7a4d35" stroke-width="1.5"/>
+
+            <!-- mouth -->
+            <path d="M150 180 v6" fill="none" stroke="#8b5b40" stroke-width="3"/>
+            <path d="M150 186 q-9 11 -18 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+            <path d="M150 186 q9 11 18 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+
+            <!-- eyes -->
+            <circle cx="119" cy="141" r="8.5" fill="#4b3327" stroke="none"/>
+            <circle cx="181" cy="141" r="8.5" fill="#4b3327" stroke="none"/>
+            <circle cx="122" cy="138" r="2.8" fill="#fff" stroke="none" opacity=".92"/>
+            <circle cx="184" cy="138" r="2.8" fill="#fff" stroke="none" opacity=".92"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- the bear that arrives with roses -->
+      <div class="bear" id="bearRoses" aria-hidden="true">
+        <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="furB" cx="38%" cy="26%" r="80%">
+              <stop offset="0%" stop-color="#e6bd93"/>
+              <stop offset="62%" stop-color="#d3a273"/>
+              <stop offset="100%" stop-color="#c38f61"/>
+            </radialGradient>
+            <radialGradient id="muzB" cx="45%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#fdf3e6"/>
+              <stop offset="100%" stop-color="#f5e0c8"/>
+            </radialGradient>
+            <radialGradient id="roseA" cx="35%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#f7a8b6"/>
+              <stop offset="100%" stop-color="#d9647f"/>
+            </radialGradient>
+            <radialGradient id="roseB" cx="35%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#fcc9ce"/>
+              <stop offset="100%" stop-color="#e88098"/>
+            </radialGradient>
+            <radialGradient id="roseC" cx="35%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#f091a3"/>
+              <stop offset="100%" stop-color="#c94f6d"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="150" cy="322" rx="90" ry="14" fill="#e5b3ab" opacity=".32"/>
+
+          <g stroke="#b17c50" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <!-- ears -->
+            <circle cx="98" cy="68" r="26" fill="url(#furB)"/>
+            <circle cx="98" cy="68" r="13.5" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+            <circle cx="202" cy="68" r="26" fill="url(#furB)"/>
+            <circle cx="202" cy="68" r="13.5" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+
+            <!-- feet -->
+            <ellipse cx="116" cy="304" rx="31" ry="22" fill="url(#furB)"/>
+            <ellipse cx="184" cy="304" rx="31" ry="22" fill="url(#furB)"/>
+            <ellipse cx="116" cy="306" rx="15.5" ry="10.5" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+            <ellipse cx="184" cy="306" rx="15.5" ry="10.5" fill="#f2cdb2" stroke="#d7a67c" stroke-width="2"/>
+
+            <!-- body -->
+            <ellipse cx="150" cy="242" rx="66" ry="70" fill="url(#furB)"/>
+
+            <!-- head -->
+            <circle cx="150" cy="124" r="68" fill="url(#furB)"/>
+
+            <!-- cheeks -->
+            <ellipse cx="110" cy="147" rx="14" ry="9" fill="#f2a9b1" stroke="none" opacity=".62"/>
+            <ellipse cx="190" cy="147" rx="14" ry="9" fill="#f2a9b1" stroke="none" opacity=".62"/>
+
+            <!-- muzzle -->
+            <ellipse cx="150" cy="152" rx="37" ry="27" fill="url(#muzB)" stroke="#e2bb98" stroke-width="2"/>
+            <path d="M138 139 q12 -9 24 0 q4 4 -3 9 q-9 7 -18 0 q-6 -5 -3 -9 z" fill="#8b5b40" stroke="#7a4d35" stroke-width="1.5"/>
+            <path d="M150 150 v6" fill="none" stroke="#8b5b40" stroke-width="3"/>
+            <path d="M150 156 q-9 10 -17 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+            <path d="M150 156 q9 10 17 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+
+            <!-- eyes -->
+            <circle cx="123" cy="112" r="8" fill="#4b3327" stroke="none"/>
+            <circle cx="177" cy="112" r="8" fill="#4b3327" stroke="none"/>
+            <circle cx="126" cy="109" r="2.6" fill="#fff" stroke="none" opacity=".92"/>
+            <circle cx="180" cy="109" r="2.6" fill="#fff" stroke="none" opacity=".92"/>
+
+            <!-- arms hugging the bouquet -->
+            <path d="M92 216 q4 30 34 40" fill="none" stroke="url(#furB)" stroke-width="29" stroke-linecap="round"/>
+            <path d="M208 216 q-4 30 -34 40" fill="none" stroke="url(#furB)" stroke-width="29" stroke-linecap="round"/>
+            <path d="M92 216 q4 30 34 40" fill="none" stroke="#b17c50" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+            <path d="M208 216 q-4 30 -34 40" fill="none" stroke="#b17c50" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+            <circle cx="127" cy="257" r="15" fill="url(#furB)"/>
+            <circle cx="173" cy="257" r="15" fill="url(#furB)"/>
+          </g>
+
+          <!-- bouquet -->
+          <g class="roses"><g transform="translate(150,278) scale(1.08) translate(-150,-278)">
+            <!-- stems -->
+            <g stroke="#8fb07f" stroke-width="4.5" stroke-linecap="round" fill="none">
+              <path d="M150 272 L150 226"/>
+              <path d="M150 272 L126 240"/>
+              <path d="M150 272 L174 240"/>
+              <path d="M150 272 L138 258"/>
+              <path d="M150 272 L162 258"/>
+            </g>
+            <!-- leaves -->
+            <g fill="#a9c69b" stroke="#7fa374" stroke-width="1.8">
+              <path d="M146 250 q-22 -4 -29 -19 q21 -4 29 19 z"/>
+              <path d="M156 254 q22 -6 27 -21 q-21 -2 -27 21 z"/>
+            </g>
+
+            <!-- roses -->
+            <g>
+              <g stroke="#b8475f" stroke-width="2">
+                <circle cx="150" cy="212" r="17" fill="url(#roseC)"/>
+                <path d="M150 212 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6" fill="none" stroke-width="2"/>
+                <circle cx="125" cy="228" r="16" fill="url(#roseA)"/>
+                <path d="M125 228 m-8 0 a8 8 0 1 1 8 8 a5.5 5.5 0 1 1 -5.5 -5.5" fill="none" stroke-width="2"/>
+                <circle cx="175" cy="228" r="16" fill="url(#roseA)"/>
+                <path d="M175 228 m-8 0 a8 8 0 1 1 8 8 a5.5 5.5 0 1 1 -5.5 -5.5" fill="none" stroke-width="2"/>
+                <circle cx="138" cy="246" r="14.5" fill="url(#roseB)"/>
+                <path d="M138 246 m-7 0 a7 7 0 1 1 7 7 a5 5 0 1 1 -5 -5" fill="none" stroke-width="1.8"/>
+                <circle cx="163" cy="246" r="14.5" fill="url(#roseB)"/>
+                <path d="M163 246 m-7 0 a7 7 0 1 1 7 7 a5 5 0 1 1 -5 -5" fill="none" stroke-width="1.8"/>
+              </g>
+              <g fill="#fde3e7" opacity=".85" stroke="none">
+                <circle cx="145" cy="205" r="2.4"/>
+                <circle cx="121" cy="222" r="2.2"/>
+                <circle cx="180" cy="221" r="2"/>
+              </g>
+            </g>
+
+            <!-- ribbon -->
+            <g stroke="#d9a5a0" stroke-width="2">
+              <rect x="131" y="265" width="38" height="13" rx="6.5" fill="#fff7ee"/>
+              <path d="M150 271 l-21 -12 q-3 13 6 15 q8 2 15 -3 z" fill="#fff7ee"/>
+              <path d="M150 271 l21 -12 q3 13 -6 15 q-8 2 -15 -3 z" fill="#fff7ee"/>
+              <circle cx="150" cy="271" r="5" fill="#fff7ee"/>
+            </g>
+          </g></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">
+    <div class="hint" id="hint">
+      <span>tap me</span>
+      <svg class="arrow" width="26" height="22" viewBox="0 0 26 22" fill="none" aria-hidden="true">
+        <path d="M13 20 V6 M6 12 L13 4 L20 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <button class="again" id="again" type="button">again ↺</button>
+    </div>
+  </div>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var TEXT = 'its for you lajojo';
+  var stage = document.querySelector('.stage');
+  var idle = document.getElementById('bearIdle');
+  var roses = document.getElementById('bearRoses');
+  var message = document.getElementById('message');
+  var hint = document.getElementById('hint');
+  var again = document.getElementById('again');
+  var petals = document.getElementById('petals');
+  var hearts = document.getElementById('hearts');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // message, letter by letter
+  message.textContent = '';
+  for (var i = 0; i < TEXT.length; i++) {
+    var s = document.createElement('span');
+    s.textContent = TEXT[i] === ' ' ? '\u00A0' : TEXT[i];
+    s.style.setProperty('--i', i);
+    message.appendChild(s);
+  }
+
+  // background hearts
+  var heartPath = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.4-9.2C1.1 8 3.2 4.6 6.7 4.6c2 0 3.6 1.1 4.4 2.6.8-1.5 2.4-2.6 4.4-2.6 3.5 0 5.6 3.4 4.1 7.2C17.7 16.3 12 21 12 21z" fill="COLOR"/></svg>';
+  var colors = ['#f8c6d1', '#f6d7c4', '#e6d6f3', '#fbd9e0'];
+  for (var h = 0; h < 9; h++) {
+    var el = document.createElement('i');
+    var size = 10 + Math.random() * 16;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.left = (4 + Math.random() * 90) + '%';
+    el.style.animationDuration = (13 + Math.random() * 12) + 's';
+    el.style.animationDelay = (-Math.random() * 18) + 's';
+    el.style.setProperty('--dx', (Math.random() * 50 - 25) + 'px');
+    el.innerHTML = heartPath.replace('COLOR', colors[h % colors.length]);
+    hearts.appendChild(el);
+  }
+
+  function spawnPetals() {
+    if (reduced) return;
+    var palette = ['#f4a9b8', '#f7c2c9', '#e98ea5', '#fbd2d8', '#e7b6cd'];
+    for (var p = 0; p < 24; p++) {
+      var petal = document.createElement('div');
+      petal.className = 'petal';
+      var w = 8 + Math.random() * 9;
+      petal.style.width = w + 'px';
+      petal.style.height = (w * 0.82) + 'px';
+      petal.style.left = (Math.random() * 100) + '%';
+      petal.style.background = palette[p % palette.length];
+      petal.style.setProperty('--dur', (4.2 + Math.random() * 3.4) + 's');
+      petal.style.setProperty('--delay', (Math.random() * 2.2) + 's');
+      petal.style.setProperty('--dx', (Math.random() * 140 - 70) + 'px');
+      petal.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+      petal.addEventListener('animationend', function () { this.remove(); });
+      petals.appendChild(petal);
+    }
+  }
+
+  function reveal(instant) {
+    if (stage.classList.contains('revealed')) return;
+    stage.classList.add('revealed');
+    idle.classList.add('gone');
+    idle.setAttribute('aria-hidden', 'true');
+    idle.setAttribute('tabindex', '-1');
+    hint.classList.remove('show');
+    if (instant) {
+      document.body.classList.add('no-anim');
+      roses.style.opacity = '1';
+      roses.style.transform = 'none';
+      message.classList.add('instant');
+    } else {
+      roses.classList.add('in');
+      spawnPetals();
+    }
+    message.classList.add('show');
+    window.setTimeout(function () {
+      if (stage.classList.contains('revealed')) again.classList.add('show');
+    }, instant ? 0 : 1500);
+  }
+
+  function reset() {
+    if (!stage.classList.contains('revealed')) return;
+    stage.classList.remove('revealed');
+    idle.classList.remove('gone');
+    idle.removeAttribute('aria-hidden');
+    idle.setAttribute('tabindex', '0');
+    roses.classList.remove('in');
+    roses.style.opacity = '';
+    roses.style.transform = '';
+    message.classList.remove('show', 'instant');
+    again.classList.remove('show');
+    petals.textContent = '';
+    window.setTimeout(function () { if (!stage.classList.contains('revealed')) hint.classList.add('show'); }, 260);
+  }
+
+  idle.addEventListener('click', function () { reveal(false); });
+  idle.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(false); }
+  });
+  again.addEventListener('click', reset);
+
+  window.setTimeout(function () {
+    if (!stage.classList.contains('revealed')) hint.classList.add('show');
+  }, 500);
+
+  if (/[?#&]reveal/.test(location.href)) reveal(true);
+})();
+</script>
+</body>
+</html>
