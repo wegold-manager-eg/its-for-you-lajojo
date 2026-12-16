@@ -189,6 +189,26 @@
     100% { transform: scale(1) rotate(0); opacity: 1; }
   }
 
+  /* a sad hour: a softer face until the cut-off, then back by itself */
+  .bear .face-sad { display: none; }
+  .bear.sad .face-sad { display: inline; }
+  .bear.sad .face-happy { display: none; }
+  .bear .tear {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: tearWell 7s ease-in-out infinite;
+  }
+  @keyframes tearWell {
+    0%        { opacity: .95; transform: translateY(0); }
+    58%       { opacity: .95; transform: translateY(7px); }
+    74%       { opacity: 0;   transform: translateY(13px); }
+    75%       { opacity: 0;   transform: translateY(0); }
+    100%      { opacity: .95; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bear .tear { animation: none !important; opacity: .95; }
+  }
+
   .footer {
     position: relative;
     width: 100%;
@@ -1162,16 +1182,34 @@
             <!-- nose -->
             <path d="M137 168 q13 -10 26 0 q4 4 -3 10 q-10 8 -20 0 q-7 -6 -3 -10 z" fill="#8b5b40" stroke="#7a4d35" stroke-width="1.5"/>
 
-            <!-- mouth -->
-            <path d="M150 180 v6" fill="none" stroke="#8b5b40" stroke-width="3"/>
-            <path d="M150 186 q-9 11 -18 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
-            <path d="M150 186 q9 11 18 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+            <g class="face-happy">
+              <!-- mouth -->
+              <path d="M150 180 v6" fill="none" stroke="#8b5b40" stroke-width="3"/>
+              <path d="M150 186 q-9 11 -18 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+              <path d="M150 186 q9 11 18 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
 
-            <!-- eyes -->
-            <circle cx="119" cy="141" r="8.5" fill="#4b3327" stroke="none"/>
-            <circle cx="181" cy="141" r="8.5" fill="#4b3327" stroke="none"/>
-            <circle cx="122" cy="138" r="2.8" fill="#fff" stroke="none" opacity=".92"/>
-            <circle cx="184" cy="138" r="2.8" fill="#fff" stroke="none" opacity=".92"/>
+              <!-- eyes -->
+              <circle cx="119" cy="141" r="8.5" fill="#4b3327" stroke="none"/>
+              <circle cx="181" cy="141" r="8.5" fill="#4b3327" stroke="none"/>
+              <circle cx="122" cy="138" r="2.8" fill="#fff" stroke="none" opacity=".92"/>
+              <circle cx="184" cy="138" r="2.8" fill="#fff" stroke="none" opacity=".92"/>
+            </g>
+
+            <!-- the sad face: same bear, softer eyes and a small frown -->
+            <g class="face-sad">
+              <path d="M150 180 v8" fill="none" stroke="#8b5b40" stroke-width="3" stroke-linecap="round"/>
+              <path d="M137 194 q13 -10 26 0" fill="none" stroke="#8b5b40" stroke-width="3" stroke-linecap="round"/>
+
+              <path d="M106 131 q12 -6 23 -10" fill="none" stroke="#8b5b40" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+              <path d="M194 131 q-12 -6 -23 -10" fill="none" stroke="#8b5b40" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+
+              <circle cx="119" cy="143" r="7.6" fill="#4b3327" stroke="none"/>
+              <circle cx="181" cy="143" r="7.6" fill="#4b3327" stroke="none"/>
+              <circle cx="121.6" cy="140.4" r="2.5" fill="#fff" stroke="none" opacity=".9"/>
+              <circle cx="183.6" cy="140.4" r="2.5" fill="#fff" stroke="none" opacity=".9"/>
+
+              <path class="tear" d="M112 153 c-4 7 -7 11 -7 14 a7 7 0 0 0 14 0 c0 -3 -3 -7 -7 -14 z" fill="#bfe3f2" stroke="#9cc9dd" stroke-width="1.2"/>
+            </g>
           </g>
         </svg>
       </div>
@@ -1231,15 +1269,33 @@
             <!-- muzzle -->
             <ellipse cx="150" cy="152" rx="37" ry="27" fill="url(#muzB)" stroke="#e2bb98" stroke-width="2"/>
             <path d="M138 139 q12 -9 24 0 q4 4 -3 9 q-9 7 -18 0 q-6 -5 -3 -9 z" fill="#8b5b40" stroke="#7a4d35" stroke-width="1.5"/>
-            <path d="M150 150 v6" fill="none" stroke="#8b5b40" stroke-width="3"/>
-            <path d="M150 156 q-9 10 -17 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
-            <path d="M150 156 q9 10 17 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+            <g class="face-happy">
+              <path d="M150 150 v6" fill="none" stroke="#8b5b40" stroke-width="3"/>
+              <path d="M150 156 q-9 10 -17 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
+              <path d="M150 156 q9 10 17 2" fill="none" stroke="#8b5b40" stroke-width="3"/>
 
-            <!-- eyes -->
-            <circle cx="123" cy="112" r="8" fill="#4b3327" stroke="none"/>
-            <circle cx="177" cy="112" r="8" fill="#4b3327" stroke="none"/>
-            <circle cx="126" cy="109" r="2.6" fill="#fff" stroke="none" opacity=".92"/>
-            <circle cx="180" cy="109" r="2.6" fill="#fff" stroke="none" opacity=".92"/>
+              <!-- eyes -->
+              <circle cx="123" cy="112" r="8" fill="#4b3327" stroke="none"/>
+              <circle cx="177" cy="112" r="8" fill="#4b3327" stroke="none"/>
+              <circle cx="126" cy="109" r="2.6" fill="#fff" stroke="none" opacity=".92"/>
+              <circle cx="180" cy="109" r="2.6" fill="#fff" stroke="none" opacity=".92"/>
+            </g>
+
+            <!-- the sad face: same bear, softer eyes and a small frown -->
+            <g class="face-sad">
+              <path d="M150 150 v12" fill="none" stroke="#8b5b40" stroke-width="3" stroke-linecap="round"/>
+              <path d="M136 168 q14 -10 28 0" fill="none" stroke="#8b5b40" stroke-width="3" stroke-linecap="round"/>
+
+              <path d="M110 102 q12 -6 23 -10" fill="none" stroke="#8b5b40" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+              <path d="M190 102 q-12 -6 -23 -10" fill="none" stroke="#8b5b40" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+
+              <circle cx="123" cy="114" r="7.2" fill="#4b3327" stroke="none"/>
+              <circle cx="177" cy="114" r="7.2" fill="#4b3327" stroke="none"/>
+              <circle cx="125.4" cy="111.6" r="2.4" fill="#fff" stroke="none" opacity=".9"/>
+              <circle cx="179.4" cy="111.6" r="2.4" fill="#fff" stroke="none" opacity=".9"/>
+
+              <path class="tear" d="M107 126 c-4 7 -7 11 -7 14 a7 7 0 0 0 14 0 c0 -3 -3 -7 -7 -14 z" fill="#bfe3f2" stroke="#9cc9dd" stroke-width="1.2"/>
+            </g>
 
             <!-- arms hugging the bouquet -->
             <path d="M92 216 q4 30 34 40" fill="none" stroke="url(#furB)" stroke-width="29" stroke-linecap="round"/>
@@ -1474,6 +1530,21 @@
   var cardImg = document.getElementById('cardImg');
   var cardX = document.getElementById('cardX');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // one sad hour: the bear looks sad until 16:39 Cairo on 16 December 2026
+  // (14:39 UTC), then it comes back to its usual face on its own, even if
+  // the page stays open.
+  var SAD_UNTIL = Date.parse('2026-12-16T14:39:00Z');
+  var sadOn = false;
+  function applyMood() {
+    var sad = Date.now() < SAD_UNTIL;
+    if (sad === sadOn) return;
+    sadOn = sad;
+    var list = document.querySelectorAll('.bear');
+    for (var i = 0; i < list.length; i++) list[i].classList.toggle('sad', sad);
+  }
+  applyMood();
+  window.setInterval(applyMood, 20000);
 
   var timers = [];
   var kissTimer = null;
