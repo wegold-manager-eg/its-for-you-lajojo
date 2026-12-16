@@ -1534,7 +1534,7 @@
   // one sad hour: the bear looks sad until 16:39 Cairo on 16 December 2026
   // (14:39 UTC), then it comes back to its usual face on its own, even if
   // the page stays open.
-  var SAD_UNTIL = Date.parse('2026-12-16T14:39:00Z');
+  var SAD_UNTIL = Date.parse('2000-01-01T00:00:00Z');
   var sadOn = false;
   function applyMood() {
     var sad = Date.now() < SAD_UNTIL;
